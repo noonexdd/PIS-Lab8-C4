@@ -90,6 +90,30 @@ workspace "ІС управління програмою кінофестивал
         shows -> letters "Сповіщає після зміни статусу"
         letters -> mail "Передає лист автору" "SMTP/STARTTLS"
         repos -> db "Читає й записує дані" "PostgreSQL/TCP"
+
+                prod = deploymentEnvironment "Production" {
+            deploymentNode "Пристрій користувача" "" "ПК або смартфон, веббраузер" {
+                webInst = containerInstance web
+            }
+            deploymentNode "Дата-центр кінофестивалю" "" "Приватна мережа TCP/IP" {
+                deploymentNode "Сервер застосунків" "" "Ubuntu Server 24.04 LTS, Docker Engine" {
+                    proxy = infrastructureNode "Зворотний проксі" "Завершує TLS, роздає файли SPA та спрямовує /api до Festival API." "Nginx"
+                    apiInst = containerInstance api
+                    jobInst = containerInstance backupJob
+                }
+                deploymentNode "Сервер бази даних" "" "Ubuntu Server 24.04 LTS" {
+                    deploymentNode "СКБД" "" "PostgreSQL 16" {
+                        dbInst = containerInstance db
+                    }
+                }
+                deploymentNode "Сервер резервних копій" "" "Ubuntu Server 24.04 LTS, OpenSSH/SFTP" {
+                    storeInst = containerInstance backupStore
+                }
+            }
+        }
+        webInst -> proxy "Завантажує SPA й надсилає запити до API" "HTTPS, порт 443"
+        proxy -> apiInst "Передає запити /api" "HTTP, порт 8080"
+
     }
 
     views {
@@ -116,6 +140,12 @@ workspace "ІС управління програмою кінофестивал
     api -> db "Змінює статус заявки на «В програмі»"
     api -> mail "Передає лист про зміну статусу (UC-11)"
 }
+
+        deployment festival prod "Deployment" "Діаграма розгортання, середовище Production" {
+            include *
+            exclude relationship==webInst->apiInst
+        }
+
 
         styles {
             element "Person" {
@@ -151,6 +181,12 @@ workspace "ІС управління програмою кінофестивал
             relationship "Relationship" {
                 style dashed
             }
+
+                        element "Infrastructure Node" {
+                background #e5e5e5
+                color #000000
+            }
+
         }
     }
 }
