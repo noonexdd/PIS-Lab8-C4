@@ -1,0 +1,242 @@
+{
+  "configuration" : { },
+  "description" : "Модель C4: від подання заявки до формування програми показів.",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedAgent" : "structurizr/diagrams/ae654424-4b31-4fec-a8ec-0e38fd8a189d",
+  "lastModifiedDate" : "2026-12-17T19:27:57Z",
+  "lastModifiedUser" : "995732724",
+  "model" : {
+    "people" : [ {
+      "description" : "Заявляє фільм на участь у кінофестивалі.",
+      "id" : "1",
+      "name" : "Автор фільму",
+      "properties" : {
+        "structurizr.dsl.identifier" : "author"
+      },
+      "relationships" : [ {
+        "description" : "Подає заявку з відомостями про фільм і посиланням на відео",
+        "destinationId" : "4",
+        "id" : "8",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Оцінює призначені йому фільми, не бачачи оцінок колег.",
+      "id" : "2",
+      "name" : "Член журі",
+      "properties" : {
+        "structurizr.dsl.identifier" : "juror"
+      },
+      "relationships" : [ {
+        "description" : "Переглядає призначені фільми та виставляє бали за критеріями",
+        "destinationId" : "4",
+        "id" : "9",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Відбирає фільми та формує програму показів.",
+      "id" : "3",
+      "name" : "Програмний директор",
+      "properties" : {
+        "structurizr.dsl.identifier" : "director"
+      },
+      "relationships" : [ {
+        "description" : "Розглядає заявки, призначає фільми журі, переглядає рейтинг і планує сеанси",
+        "destinationId" : "4",
+        "id" : "10",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "Реєструє заявки, обчислює рейтинг і перевіряє розклад показів на конфлікти.",
+      "documentation" : { },
+      "id" : "4",
+      "name" : "ІС управління програмою кінофестивалю та оцінюванням фільмів",
+      "properties" : {
+        "structurizr.dsl.identifier" : "festival"
+      },
+      "relationships" : [ {
+        "description" : "Запитує підтвердження особи під час входу",
+        "destinationId" : "5",
+        "id" : "11",
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Перевіряє доступ до відео за посиланням із заявки",
+        "destinationId" : "6",
+        "id" : "12",
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Передає лист про зміну статусу заявки",
+        "destinationId" : "7",
+        "id" : "13",
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System"
+    }, {
+      "description" : "Підтверджує особу користувача за його обліковим записом.",
+      "documentation" : { },
+      "id" : "5",
+      "name" : "Служба входу Google",
+      "properties" : {
+        "structurizr.dsl.identifier" : "identity"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Зберігає відеоматеріали та перевіряє доступ до них.",
+      "documentation" : { },
+      "id" : "6",
+      "name" : "Зовнішня відеоплатформа",
+      "properties" : {
+        "structurizr.dsl.identifier" : "video"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Приймає та доставляє електронні листи авторам.",
+      "documentation" : { },
+      "id" : "7",
+      "name" : "Зовнішня поштова служба",
+      "properties" : {
+        "structurizr.dsl.identifier" : "mail"
+      },
+      "relationships" : [ {
+        "description" : "Доставляє повідомлення про новий статус заявки",
+        "destinationId" : "1",
+        "id" : "14",
+        "sourceId" : "7",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System,External"
+    } ]
+  },
+  "name" : "ІС управління програмою кінофестивалю та оцінюванням фільмів",
+  "properties" : {
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.error" : "8",
+    "structurizr.inspection.warning" : "0",
+    "structurizr.dsl" : "d29ya3NwYWNlICLQhtChINGD0L/RgNCw0LLQu9GW0L3QvdGPINC/0YDQvtCz0YDQsNC80L7RjiDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiDRgtCwINC+0YbRltC90Y7QstCw0L3QvdGP0Lwg0YTRltC70YzQvNGW0LIiICLQnNC+0LTQtdC70YwgQzQ6INCy0ZbQtCDQv9C+0LTQsNC90L3RjyDQt9Cw0Y/QstC60Lgg0LTQviDRhNC+0YDQvNGD0LLQsNC90L3RjyDQv9GA0L7Qs9GA0LDQvNC4INC/0L7QutCw0LfRltCyLiIgewogICAgIWltcGxpZWRSZWxhdGlvbnNoaXBzIGZhbHNlCgogICAgbW9kZWwgewogICAgICAgIC8vINCa0L7QvdC60YDQtdGC0L3RliDRgNC+0LvRliDQtyDQm9CgIOKEliA2LiDQodC/0ZbQu9GM0L3QuNC5INCw0LrRgtC+0YAgwqvQmtC+0YDQuNGB0YLRg9Cy0LDRh8K7INGX0YUg0YPQt9Cw0LPQsNC70YzQvdGO0ZQuCiAgICAgICAgYXV0aG9yID0gcGVyc29uICLQkNCy0YLQvtGAINGE0ZbQu9GM0LzRgyIgItCX0LDRj9Cy0LvRj9GUINGE0ZbQu9GM0Lwg0L3QsCDRg9GH0LDRgdGC0Ywg0YMg0LrRltC90L7RhNC10YHRgtC40LLQsNC70ZYuIgogICAgICAgIGp1cm9yID0gcGVyc29uICLQp9C70LXQvSDQttGD0YDRliIgItCe0YbRltC90Y7RlCDQv9GA0LjQt9C90LDRh9C10L3RliDQudC+0LzRgyDRhNGW0LvRjNC80LgsINC90LUg0LHQsNGH0LDRh9C4INC+0YbRltC90L7QuiDQutC+0LvQtdCzLiIKICAgICAgICBkaXJlY3RvciA9IHBlcnNvbiAi0J/RgNC+0LPRgNCw0LzQvdC40Lkg0LTQuNGA0LXQutGC0L7RgCIgItCS0ZbQtNCx0LjRgNCw0ZQg0YTRltC70YzQvNC4INGC0LAg0YTQvtGA0LzRg9GUINC/0YDQvtCz0YDQsNC80YMg0L/QvtC60LDQt9GW0LIuIgoKICAgICAgICBmZXN0aXZhbCA9IHNvZnR3YXJlU3lzdGVtICLQhtChINGD0L/RgNCw0LLQu9GW0L3QvdGPINC/0YDQvtCz0YDQsNC80L7RjiDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiDRgtCwINC+0YbRltC90Y7QstCw0L3QvdGP0Lwg0YTRltC70YzQvNGW0LIiICLQoNC10ZTRgdGC0YDRg9GUINC30LDRj9Cy0LrQuCwg0L7QsdGH0LjRgdC70Y7RlCDRgNC10LnRgtC40L3QsyDRliDQv9C10YDQtdCy0ZbRgNGP0ZQg0YDQvtC30LrQu9Cw0LQg0L/QvtC60LDQt9GW0LIg0L3QsCDQutC+0L3RhNC70ZbQutGC0LguIgoKICAgICAgICAvLyDQl9C+0LLQvdGW0YjQvdGWINGB0LjRgdGC0LXQvNC4OiBVQy0wMSwgVUMtMDIg0YLQsCBVQy0xMS4KICAgICAgICBpZGVudGl0eSA9IHNvZnR3YXJlU3lzdGVtICLQodC70YPQttCx0LAg0LLRhdC+0LTRgyBHb29nbGUiICLQn9GW0LTRgtCy0LXRgNC00LbRg9GUINC+0YHQvtCx0YMg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDQt9CwINC50L7Qs9C+INC+0LHQu9GW0LrQvtCy0LjQvCDQt9Cw0L/QuNGB0L7QvC4iICJFeHRlcm5hbCIKICAgICAgICB2aWRlbyA9IHNvZnR3YXJlU3lzdGVtICLQl9C+0LLQvdGW0YjQvdGPINCy0ZbQtNC10L7Qv9C70LDRgtGE0L7RgNC80LAiICLQl9Cx0LXRgNGW0LPQsNGUINCy0ZbQtNC10L7QvNCw0YLQtdGA0ZbQsNC70Lgg0YLQsCDQv9C10YDQtdCy0ZbRgNGP0ZQg0LTQvtGB0YLRg9C/INC00L4g0L3QuNGFLiIgIkV4dGVybmFsIgogICAgICAgIG1haWwgPSBzb2Z0d2FyZVN5c3RlbSAi0JfQvtCy0L3RltGI0L3RjyDQv9C+0YjRgtC+0LLQsCDRgdC70YPQttCx0LAiICLQn9GA0LjQudC80LDRlCDRgtCwINC00L7RgdGC0LDQstC70Y/RlCDQtdC70LXQutGC0YDQvtC90L3RliDQu9C40YHRgtC4INCw0LLRgtC+0YDQsNC8LiIgIkV4dGVybmFsIgoKICAgICAgICBhdXRob3IgLT4gZmVzdGl2YWwgItCf0L7QtNCw0ZQg0LfQsNGP0LLQutGDINC3INCy0ZbQtNC+0LzQvtGB0YLRj9C80Lgg0L/RgNC+INGE0ZbQu9GM0Lwg0ZYg0L/QvtGB0LjQu9Cw0L3QvdGP0Lwg0L3QsCDQstGW0LTQtdC+IgogICAgICAgIGp1cm9yIC0+IGZlc3RpdmFsICLQn9C10YDQtdCz0LvRj9C00LDRlCDQv9GA0LjQt9C90LDRh9C10L3RliDRhNGW0LvRjNC80Lgg0YLQsCDQstC40YHRgtCw0LLQu9GP0ZQg0LHQsNC70Lgg0LfQsCDQutGA0LjRgtC10YDRltGP0LzQuCIKICAgICAgICBkaXJlY3RvciAtPiBmZXN0aXZhbCAi0KDQvtC30LPQu9GP0LTQsNGUINC30LDRj9Cy0LrQuCwg0L/RgNC40LfQvdCw0YfQsNGUINGE0ZbQu9GM0LzQuCDQttGD0YDRliwg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0YDQtdC50YLQuNC90LMg0ZYg0L/Qu9Cw0L3Rg9GUINGB0LXQsNC90YHQuCIKICAgICAgICBmZXN0aXZhbCAtPiBpZGVudGl0eSAi0JfQsNC/0LjRgtGD0ZQg0L/RltC00YLQstC10YDQtNC20LXQvdC90Y8g0L7RgdC+0LHQuCDQv9GW0LQg0YfQsNGBINCy0YXQvtC00YMiCiAgICAgICAgZmVzdGl2YWwgLT4gdmlkZW8gItCf0LXRgNC10LLRltGA0Y/RlCDQtNC+0YHRgtGD0L8g0LTQviDQstGW0LTQtdC+INC30LAg0L/QvtGB0LjQu9Cw0L3QvdGP0Lwg0ZbQtyDQt9Cw0Y/QstC60LgiCiAgICAgICAgZmVzdGl2YWwgLT4gbWFpbCAi0J/QtdGA0LXQtNCw0ZQg0LvQuNGB0YIg0L/RgNC+INC30LzRltC90YMg0YHRgtCw0YLRg9GB0YMg0LfQsNGP0LLQutC4IgogICAgICAgIG1haWwgLT4gYXV0aG9yICLQlNC+0YHRgtCw0LLQu9GP0ZQg0L/QvtCy0ZbQtNC+0LzQu9C10L3QvdGPINC/0YDQviDQvdC+0LLQuNC5INGB0YLQsNGC0YPRgSDQt9Cw0Y/QstC60LgiCiAgICB9CgogICAgdmlld3MgewogICAgICAgIHN5c3RlbUNvbnRleHQgZmVzdGl2YWwgIkNvbnRleHQiICLQlNGW0LDQs9GA0LDQvNCwINGB0LjRgdGC0LXQvNC90L7Qs9C+INC60L7QvdGC0LXQutGB0YLRgyDQhtChINC60ZbQvdC+0YTQtdGB0YLQuNCy0LDQu9GOIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgIH0KCiAgICAgICAgc3R5bGVzIHsKICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICBjb2xvciAjZmZmZmZmCiAgICB9CgogICAgZWxlbWVudCAiUGVyc29uIiB7CiAgICAgICAgc2hhcGUgUGVyc29uCiAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICB9CgogICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgYmFja2dyb3VuZCAjNDM4ZGQ1CiAgICB9CgogICAgZWxlbWVudCAiRXh0ZXJuYWwiIHsKICAgICAgICBiYWNrZ3JvdW5kICM4YjhiOGIKICAgIH0KCiAgICByZWxhdGlvbnNoaXAgIlJlbGF0aW9uc2hpcCIgewogICAgICAgIHN0eWxlIGRhc2hlZAogICAgfQp9CiAgICB9Cn0="
+  },
+  "views" : {
+    "configuration" : {
+      "lastSavedView" : "Context",
+      "metadataSymbols" : "SquareBrackets",
+      "styles" : {
+        "elements" : [ {
+          "color" : "#ffffff",
+          "tag" : "Element"
+        }, {
+          "background" : "#8b8b8b",
+          "tag" : "External"
+        }, {
+          "background" : "#08427b",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "background" : "#438dd5",
+          "tag" : "Software System"
+        } ],
+        "relationships" : [ {
+          "style" : "Dashed",
+          "tag" : "Relationship"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "systemContextViews" : [ {
+      "description" : "Діаграма системного контексту ІС кінофестивалю",
+      "dimensions" : {
+        "height" : 1760,
+        "width" : 2380
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 490,
+        "y" : 1060
+      }, {
+        "id" : "2",
+        "x" : 125,
+        "y" : 645
+      }, {
+        "id" : "3",
+        "x" : 199,
+        "y" : 143
+      }, {
+        "id" : "4",
+        "x" : 939,
+        "y" : 548
+      }, {
+        "id" : "5",
+        "x" : 1729,
+        "y" : 235
+      }, {
+        "id" : "6",
+        "x" : 1729,
+        "y" : 585
+      }, {
+        "id" : "7",
+        "x" : 1729,
+        "y" : 1167
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Context",
+      "name" : "System Context View: ІС управління програмою кінофестивалю та оцінюванням фільмів",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "10",
+        "vertices" : [ {
+          "x" : 769,
+          "y" : 343
+        } ]
+      }, {
+        "id" : "11",
+        "vertices" : [ {
+          "x" : 1559,
+          "y" : 385
+        } ]
+      }, {
+        "id" : "12",
+        "vertices" : [ {
+          "x" : 1559,
+          "y" : 735
+        } ]
+      }, {
+        "id" : "13",
+        "vertices" : [ {
+          "x" : 1559,
+          "y" : 1215
+        } ]
+      }, {
+        "id" : "14",
+        "vertices" : [ {
+          "x" : 1559,
+          "y" : 1362
+        }, {
+          "x" : 769,
+          "y" : 1362
+        } ]
+      }, {
+        "id" : "8",
+        "vertices" : [ {
+          "x" : 1115,
+          "y" : 970
+        } ]
+      }, {
+        "id" : "9",
+        "vertices" : [ {
+          "x" : 725,
+          "y" : 750
+        } ]
+      } ],
+      "softwareSystemId" : "4"
+    } ]
+  }
+}
