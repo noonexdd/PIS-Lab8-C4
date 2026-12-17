@@ -3,8 +3,8 @@
   "description" : "Модель C4: від подання заявки до формування програми показів.",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedAgent" : "structurizr/diagrams/ae654424-4b31-4fec-a8ec-0e38fd8a189d",
-  "lastModifiedDate" : "2026-12-17T19:27:57Z",
+  "lastModifiedAgent" : "structurizr/diagrams/fa1892f3-a747-4883-931c-9b603e0f5b6b",
+  "lastModifiedDate" : "2026-12-17T19:44:06Z",
   "lastModifiedUser" : "995732724",
   "model" : {
     "people" : [ {
@@ -20,6 +20,13 @@
         "id" : "8",
         "sourceId" : "1",
         "tags" : "Relationship"
+      }, {
+        "description" : "Заповнює й подає заявку",
+        "destinationId" : "15",
+        "id" : "20",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
       } ],
       "tags" : "Element,Person"
     }, {
@@ -35,6 +42,13 @@
         "id" : "9",
         "sourceId" : "2",
         "tags" : "Relationship"
+      }, {
+        "description" : "Переглядає призначення та оцінює фільми",
+        "destinationId" : "15",
+        "id" : "21",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
       } ],
       "tags" : "Element,Person"
     }, {
@@ -50,10 +64,127 @@
         "id" : "10",
         "sourceId" : "3",
         "tags" : "Relationship"
+      }, {
+        "description" : "Розглядає заявки, призначає журі, переглядає рейтинг і планує сеанси",
+        "destinationId" : "15",
+        "id" : "22",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
       } ],
       "tags" : "Element,Person"
     } ],
     "softwareSystems" : [ {
+      "containers" : [ {
+        "description" : "Форми подання заявок, оцінювання, перегляду рейтингу та планування сеансів.",
+        "documentation" : { },
+        "id" : "15",
+        "name" : "Вебзастосунок",
+        "properties" : {
+          "structurizr.dsl.identifier" : "web"
+        },
+        "relationships" : [ {
+          "description" : "Спрямовує користувача на вхід",
+          "destinationId" : "5",
+          "id" : "23",
+          "sourceId" : "15",
+          "tags" : "Relationship",
+          "technology" : "OIDC/HTTPS"
+        }, {
+          "description" : "Надсилає запити з даними користувача та токеном",
+          "destinationId" : "16",
+          "id" : "24",
+          "sourceId" : "15",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container,Browser",
+        "technology" : "React, TypeScript (SPA)"
+      }, {
+        "description" : "Перевіряє права, обробляє заявки й оцінки, обчислює рейтинг і планує покази.",
+        "documentation" : { },
+        "id" : "16",
+        "name" : "Festival API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "api"
+        },
+        "relationships" : [ {
+          "description" : "Отримує відкриті ключі для перевірки токена",
+          "destinationId" : "5",
+          "id" : "25",
+          "sourceId" : "16",
+          "tags" : "Relationship",
+          "technology" : "JWKS/HTTPS"
+        }, {
+          "description" : "Перевіряє доступ до скринера",
+          "destinationId" : "6",
+          "id" : "26",
+          "sourceId" : "16",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Передає лист після зміни статусу заявки",
+          "destinationId" : "7",
+          "id" : "27",
+          "sourceId" : "16",
+          "tags" : "Relationship",
+          "technology" : "SMTP/STARTTLS"
+        }, {
+          "description" : "Читає та зберігає дані кінофестивалю",
+          "destinationId" : "17",
+          "id" : "28",
+          "sourceId" : "16",
+          "tags" : "Relationship",
+          "technology" : "PostgreSQL/TCP"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Java, Spring Boot (модульний моноліт)"
+      }, {
+        "description" : "Користувачі, фільми, заявки, призначення, оцінки, критерії, кінозали та сеанси.",
+        "documentation" : { },
+        "id" : "17",
+        "name" : "База даних film_festival",
+        "properties" : {
+          "structurizr.dsl.identifier" : "db"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "PostgreSQL"
+      }, {
+        "description" : "Кожні 12 годин створює резервну копію бази даних з оцінками журі.",
+        "documentation" : { },
+        "id" : "18",
+        "name" : "Служба резервного копіювання",
+        "properties" : {
+          "structurizr.dsl.identifier" : "backupJob"
+        },
+        "relationships" : [ {
+          "description" : "Зчитує дані для резервної копії",
+          "destinationId" : "17",
+          "id" : "29",
+          "sourceId" : "18",
+          "tags" : "Relationship",
+          "technology" : "PostgreSQL/TCP"
+        }, {
+          "description" : "Записує архів із датою та часом",
+          "destinationId" : "19",
+          "id" : "30",
+          "sourceId" : "18",
+          "tags" : "Relationship",
+          "technology" : "SFTP/SSH"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "cron, pg_dump"
+      }, {
+        "description" : "Зберігає окремі копії бази даних для відновлення.",
+        "documentation" : { },
+        "id" : "19",
+        "name" : "Сховище резервних копій",
+        "properties" : {
+          "structurizr.dsl.identifier" : "backupStore"
+        },
+        "tags" : "Element,Container,BackupStore",
+        "technology" : "Файлове сховище, SFTP"
+      } ],
       "description" : "Реєструє заявки, обчислює рейтинг і перевіряє розклад показів на конфлікти.",
       "documentation" : { },
       "id" : "4",
@@ -121,27 +252,40 @@
   "properties" : {
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "0",
-    "structurizr.inspection.error" : "8",
+    "structurizr.inspection.error" : "10",
     "structurizr.inspection.warning" : "0",
-    "structurizr.dsl" : "d29ya3NwYWNlICLQhtChINGD0L/RgNCw0LLQu9GW0L3QvdGPINC/0YDQvtCz0YDQsNC80L7RjiDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiDRgtCwINC+0YbRltC90Y7QstCw0L3QvdGP0Lwg0YTRltC70YzQvNGW0LIiICLQnNC+0LTQtdC70YwgQzQ6INCy0ZbQtCDQv9C+0LTQsNC90L3RjyDQt9Cw0Y/QstC60Lgg0LTQviDRhNC+0YDQvNGD0LLQsNC90L3RjyDQv9GA0L7Qs9GA0LDQvNC4INC/0L7QutCw0LfRltCyLiIgewogICAgIWltcGxpZWRSZWxhdGlvbnNoaXBzIGZhbHNlCgogICAgbW9kZWwgewogICAgICAgIC8vINCa0L7QvdC60YDQtdGC0L3RliDRgNC+0LvRliDQtyDQm9CgIOKEliA2LiDQodC/0ZbQu9GM0L3QuNC5INCw0LrRgtC+0YAgwqvQmtC+0YDQuNGB0YLRg9Cy0LDRh8K7INGX0YUg0YPQt9Cw0LPQsNC70YzQvdGO0ZQuCiAgICAgICAgYXV0aG9yID0gcGVyc29uICLQkNCy0YLQvtGAINGE0ZbQu9GM0LzRgyIgItCX0LDRj9Cy0LvRj9GUINGE0ZbQu9GM0Lwg0L3QsCDRg9GH0LDRgdGC0Ywg0YMg0LrRltC90L7RhNC10YHRgtC40LLQsNC70ZYuIgogICAgICAgIGp1cm9yID0gcGVyc29uICLQp9C70LXQvSDQttGD0YDRliIgItCe0YbRltC90Y7RlCDQv9GA0LjQt9C90LDRh9C10L3RliDQudC+0LzRgyDRhNGW0LvRjNC80LgsINC90LUg0LHQsNGH0LDRh9C4INC+0YbRltC90L7QuiDQutC+0LvQtdCzLiIKICAgICAgICBkaXJlY3RvciA9IHBlcnNvbiAi0J/RgNC+0LPRgNCw0LzQvdC40Lkg0LTQuNGA0LXQutGC0L7RgCIgItCS0ZbQtNCx0LjRgNCw0ZQg0YTRltC70YzQvNC4INGC0LAg0YTQvtGA0LzRg9GUINC/0YDQvtCz0YDQsNC80YMg0L/QvtC60LDQt9GW0LIuIgoKICAgICAgICBmZXN0aXZhbCA9IHNvZnR3YXJlU3lzdGVtICLQhtChINGD0L/RgNCw0LLQu9GW0L3QvdGPINC/0YDQvtCz0YDQsNC80L7RjiDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiDRgtCwINC+0YbRltC90Y7QstCw0L3QvdGP0Lwg0YTRltC70YzQvNGW0LIiICLQoNC10ZTRgdGC0YDRg9GUINC30LDRj9Cy0LrQuCwg0L7QsdGH0LjRgdC70Y7RlCDRgNC10LnRgtC40L3QsyDRliDQv9C10YDQtdCy0ZbRgNGP0ZQg0YDQvtC30LrQu9Cw0LQg0L/QvtC60LDQt9GW0LIg0L3QsCDQutC+0L3RhNC70ZbQutGC0LguIgoKICAgICAgICAvLyDQl9C+0LLQvdGW0YjQvdGWINGB0LjRgdGC0LXQvNC4OiBVQy0wMSwgVUMtMDIg0YLQsCBVQy0xMS4KICAgICAgICBpZGVudGl0eSA9IHNvZnR3YXJlU3lzdGVtICLQodC70YPQttCx0LAg0LLRhdC+0LTRgyBHb29nbGUiICLQn9GW0LTRgtCy0LXRgNC00LbRg9GUINC+0YHQvtCx0YMg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDQt9CwINC50L7Qs9C+INC+0LHQu9GW0LrQvtCy0LjQvCDQt9Cw0L/QuNGB0L7QvC4iICJFeHRlcm5hbCIKICAgICAgICB2aWRlbyA9IHNvZnR3YXJlU3lzdGVtICLQl9C+0LLQvdGW0YjQvdGPINCy0ZbQtNC10L7Qv9C70LDRgtGE0L7RgNC80LAiICLQl9Cx0LXRgNGW0LPQsNGUINCy0ZbQtNC10L7QvNCw0YLQtdGA0ZbQsNC70Lgg0YLQsCDQv9C10YDQtdCy0ZbRgNGP0ZQg0LTQvtGB0YLRg9C/INC00L4g0L3QuNGFLiIgIkV4dGVybmFsIgogICAgICAgIG1haWwgPSBzb2Z0d2FyZVN5c3RlbSAi0JfQvtCy0L3RltGI0L3RjyDQv9C+0YjRgtC+0LLQsCDRgdC70YPQttCx0LAiICLQn9GA0LjQudC80LDRlCDRgtCwINC00L7RgdGC0LDQstC70Y/RlCDQtdC70LXQutGC0YDQvtC90L3RliDQu9C40YHRgtC4INCw0LLRgtC+0YDQsNC8LiIgIkV4dGVybmFsIgoKICAgICAgICBhdXRob3IgLT4gZmVzdGl2YWwgItCf0L7QtNCw0ZQg0LfQsNGP0LLQutGDINC3INCy0ZbQtNC+0LzQvtGB0YLRj9C80Lgg0L/RgNC+INGE0ZbQu9GM0Lwg0ZYg0L/QvtGB0LjQu9Cw0L3QvdGP0Lwg0L3QsCDQstGW0LTQtdC+IgogICAgICAgIGp1cm9yIC0+IGZlc3RpdmFsICLQn9C10YDQtdCz0LvRj9C00LDRlCDQv9GA0LjQt9C90LDRh9C10L3RliDRhNGW0LvRjNC80Lgg0YLQsCDQstC40YHRgtCw0LLQu9GP0ZQg0LHQsNC70Lgg0LfQsCDQutGA0LjRgtC10YDRltGP0LzQuCIKICAgICAgICBkaXJlY3RvciAtPiBmZXN0aXZhbCAi0KDQvtC30LPQu9GP0LTQsNGUINC30LDRj9Cy0LrQuCwg0L/RgNC40LfQvdCw0YfQsNGUINGE0ZbQu9GM0LzQuCDQttGD0YDRliwg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0YDQtdC50YLQuNC90LMg0ZYg0L/Qu9Cw0L3Rg9GUINGB0LXQsNC90YHQuCIKICAgICAgICBmZXN0aXZhbCAtPiBpZGVudGl0eSAi0JfQsNC/0LjRgtGD0ZQg0L/RltC00YLQstC10YDQtNC20LXQvdC90Y8g0L7RgdC+0LHQuCDQv9GW0LQg0YfQsNGBINCy0YXQvtC00YMiCiAgICAgICAgZmVzdGl2YWwgLT4gdmlkZW8gItCf0LXRgNC10LLRltGA0Y/RlCDQtNC+0YHRgtGD0L8g0LTQviDQstGW0LTQtdC+INC30LAg0L/QvtGB0LjQu9Cw0L3QvdGP0Lwg0ZbQtyDQt9Cw0Y/QstC60LgiCiAgICAgICAgZmVzdGl2YWwgLT4gbWFpbCAi0J/QtdGA0LXQtNCw0ZQg0LvQuNGB0YIg0L/RgNC+INC30LzRltC90YMg0YHRgtCw0YLRg9GB0YMg0LfQsNGP0LLQutC4IgogICAgICAgIG1haWwgLT4gYXV0aG9yICLQlNC+0YHRgtCw0LLQu9GP0ZQg0L/QvtCy0ZbQtNC+0LzQu9C10L3QvdGPINC/0YDQviDQvdC+0LLQuNC5INGB0YLQsNGC0YPRgSDQt9Cw0Y/QstC60LgiCiAgICB9CgogICAgdmlld3MgewogICAgICAgIHN5c3RlbUNvbnRleHQgZmVzdGl2YWwgIkNvbnRleHQiICLQlNGW0LDQs9GA0LDQvNCwINGB0LjRgdGC0LXQvNC90L7Qs9C+INC60L7QvdGC0LXQutGB0YLRgyDQhtChINC60ZbQvdC+0YTQtdGB0YLQuNCy0LDQu9GOIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgIH0KCiAgICAgICAgc3R5bGVzIHsKICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICBjb2xvciAjZmZmZmZmCiAgICB9CgogICAgZWxlbWVudCAiUGVyc29uIiB7CiAgICAgICAgc2hhcGUgUGVyc29uCiAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICB9CgogICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgYmFja2dyb3VuZCAjNDM4ZGQ1CiAgICB9CgogICAgZWxlbWVudCAiRXh0ZXJuYWwiIHsKICAgICAgICBiYWNrZ3JvdW5kICM4YjhiOGIKICAgIH0KCiAgICByZWxhdGlvbnNoaXAgIlJlbGF0aW9uc2hpcCIgewogICAgICAgIHN0eWxlIGRhc2hlZAogICAgfQp9CiAgICB9Cn0="
+    "structurizr.dsl" : "d29ya3NwYWNlICLQhtChINGD0L/RgNCw0LLQu9GW0L3QvdGPINC/0YDQvtCz0YDQsNC80L7RjiDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiDRgtCwINC+0YbRltC90Y7QstCw0L3QvdGP0Lwg0YTRltC70YzQvNGW0LIiICLQnNC+0LTQtdC70YwgQzQ6INCy0ZbQtCDQv9C+0LTQsNC90L3RjyDQt9Cw0Y/QstC60Lgg0LTQviDRhNC+0YDQvNGD0LLQsNC90L3RjyDQv9GA0L7Qs9GA0LDQvNC4INC/0L7QutCw0LfRltCyLiIgewogICAgIWltcGxpZWRSZWxhdGlvbnNoaXBzIGZhbHNlCgogICAgbW9kZWwgewogICAgICAgIC8vINCa0L7QvdC60YDQtdGC0L3RliDRgNC+0LvRliDQtyDQm9CgIOKEliA2LiDQodC/0ZbQu9GM0L3QuNC5INCw0LrRgtC+0YAgwqvQmtC+0YDQuNGB0YLRg9Cy0LDRh8K7INGX0YUg0YPQt9Cw0LPQsNC70YzQvdGO0ZQuCiAgICAgICAgYXV0aG9yID0gcGVyc29uICLQkNCy0YLQvtGAINGE0ZbQu9GM0LzRgyIgItCX0LDRj9Cy0LvRj9GUINGE0ZbQu9GM0Lwg0L3QsCDRg9GH0LDRgdGC0Ywg0YMg0LrRltC90L7RhNC10YHRgtC40LLQsNC70ZYuIgogICAgICAgIGp1cm9yID0gcGVyc29uICLQp9C70LXQvSDQttGD0YDRliIgItCe0YbRltC90Y7RlCDQv9GA0LjQt9C90LDRh9C10L3RliDQudC+0LzRgyDRhNGW0LvRjNC80LgsINC90LUg0LHQsNGH0LDRh9C4INC+0YbRltC90L7QuiDQutC+0LvQtdCzLiIKICAgICAgICBkaXJlY3RvciA9IHBlcnNvbiAi0J/RgNC+0LPRgNCw0LzQvdC40Lkg0LTQuNGA0LXQutGC0L7RgCIgItCS0ZbQtNCx0LjRgNCw0ZQg0YTRltC70YzQvNC4INGC0LAg0YTQvtGA0LzRg9GUINC/0YDQvtCz0YDQsNC80YMg0L/QvtC60LDQt9GW0LIuIgoKICAgICAgICBmZXN0aXZhbCA9IHNvZnR3YXJlU3lzdGVtICLQhtChINGD0L/RgNCw0LLQu9GW0L3QvdGPINC/0YDQvtCz0YDQsNC80L7RjiDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiDRgtCwINC+0YbRltC90Y7QstCw0L3QvdGP0Lwg0YTRltC70YzQvNGW0LIiICLQoNC10ZTRgdGC0YDRg9GUINC30LDRj9Cy0LrQuCwg0L7QsdGH0LjRgdC70Y7RlCDRgNC10LnRgtC40L3QsyDRliDQv9C10YDQtdCy0ZbRgNGP0ZQg0YDQvtC30LrQu9Cw0LQg0L/QvtC60LDQt9GW0LIg0L3QsCDQutC+0L3RhNC70ZbQutGC0LguIgoKICAgICAgICAvLyDQl9C+0LLQvdGW0YjQvdGWINGB0LjRgdGC0LXQvNC4OiBVQy0wMSwgVUMtMDIg0YLQsCBVQy0xMS4KICAgICAgICBpZGVudGl0eSA9IHNvZnR3YXJlU3lzdGVtICLQodC70YPQttCx0LAg0LLRhdC+0LTRgyBHb29nbGUiICLQn9GW0LTRgtCy0LXRgNC00LbRg9GUINC+0YHQvtCx0YMg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDQt9CwINC50L7Qs9C+INC+0LHQu9GW0LrQvtCy0LjQvCDQt9Cw0L/QuNGB0L7QvC4iICJFeHRlcm5hbCIKICAgICAgICB2aWRlbyA9IHNvZnR3YXJlU3lzdGVtICLQl9C+0LLQvdGW0YjQvdGPINCy0ZbQtNC10L7Qv9C70LDRgtGE0L7RgNC80LAiICLQl9Cx0LXRgNGW0LPQsNGUINCy0ZbQtNC10L7QvNCw0YLQtdGA0ZbQsNC70Lgg0YLQsCDQv9C10YDQtdCy0ZbRgNGP0ZQg0LTQvtGB0YLRg9C/INC00L4g0L3QuNGFLiIgIkV4dGVybmFsIgogICAgICAgIG1haWwgPSBzb2Z0d2FyZVN5c3RlbSAi0JfQvtCy0L3RltGI0L3RjyDQv9C+0YjRgtC+0LLQsCDRgdC70YPQttCx0LAiICLQn9GA0LjQudC80LDRlCDRgtCwINC00L7RgdGC0LDQstC70Y/RlCDQtdC70LXQutGC0YDQvtC90L3RliDQu9C40YHRgtC4INCw0LLRgtC+0YDQsNC8LiIgIkV4dGVybmFsIgoKICAgICAgICBhdXRob3IgLT4gZmVzdGl2YWwgItCf0L7QtNCw0ZQg0LfQsNGP0LLQutGDINC3INCy0ZbQtNC+0LzQvtGB0YLRj9C80Lgg0L/RgNC+INGE0ZbQu9GM0Lwg0ZYg0L/QvtGB0LjQu9Cw0L3QvdGP0Lwg0L3QsCDQstGW0LTQtdC+IgogICAgICAgIGp1cm9yIC0+IGZlc3RpdmFsICLQn9C10YDQtdCz0LvRj9C00LDRlCDQv9GA0LjQt9C90LDRh9C10L3RliDRhNGW0LvRjNC80Lgg0YLQsCDQstC40YHRgtCw0LLQu9GP0ZQg0LHQsNC70Lgg0LfQsCDQutGA0LjRgtC10YDRltGP0LzQuCIKICAgICAgICBkaXJlY3RvciAtPiBmZXN0aXZhbCAi0KDQvtC30LPQu9GP0LTQsNGUINC30LDRj9Cy0LrQuCwg0L/RgNC40LfQvdCw0YfQsNGUINGE0ZbQu9GM0LzQuCDQttGD0YDRliwg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0YDQtdC50YLQuNC90LMg0ZYg0L/Qu9Cw0L3Rg9GUINGB0LXQsNC90YHQuCIKICAgICAgICBmZXN0aXZhbCAtPiBpZGVudGl0eSAi0JfQsNC/0LjRgtGD0ZQg0L/RltC00YLQstC10YDQtNC20LXQvdC90Y8g0L7RgdC+0LHQuCDQv9GW0LQg0YfQsNGBINCy0YXQvtC00YMiCiAgICAgICAgZmVzdGl2YWwgLT4gdmlkZW8gItCf0LXRgNC10LLRltGA0Y/RlCDQtNC+0YHRgtGD0L8g0LTQviDQstGW0LTQtdC+INC30LAg0L/QvtGB0LjQu9Cw0L3QvdGP0Lwg0ZbQtyDQt9Cw0Y/QstC60LgiCiAgICAgICAgZmVzdGl2YWwgLT4gbWFpbCAi0J/QtdGA0LXQtNCw0ZQg0LvQuNGB0YIg0L/RgNC+INC30LzRltC90YMg0YHRgtCw0YLRg9GB0YMg0LfQsNGP0LLQutC4IgogICAgICAgIG1haWwgLT4gYXV0aG9yICLQlNC+0YHRgtCw0LLQu9GP0ZQg0L/QvtCy0ZbQtNC+0LzQu9C10L3QvdGPINC/0YDQviDQvdC+0LLQuNC5INGB0YLQsNGC0YPRgSDQt9Cw0Y/QstC60LgiCgogICAgICAgIC8vIEMyLiDQoNC+0LfQutGA0LjQstCw0ZTQvNC+INC90LDRj9Cy0L3RgyDRgdC40YHRgtC10LzRgywg0LfQsdC10YDRltCz0LDRjtGH0Lgg0L/QvtGA0Y/QtNC+0Log0LXQu9C10LzQtdC90YLRltCyIEMxLgogICAgICAgICFlbGVtZW50IGZlc3RpdmFsIHsKICAgICAgICAgICAgd2ViID0gY29udGFpbmVyICLQktC10LHQt9Cw0YHRgtC+0YHRg9C90L7QuiIgItCk0L7RgNC80Lgg0L/QvtC00LDQvdC90Y8g0LfQsNGP0LLQvtC6LCDQvtGG0ZbQvdGO0LLQsNC90L3Rjywg0L/QtdGA0LXQs9C70Y/QtNGDINGA0LXQudGC0LjQvdCz0YMg0YLQsCDQv9C70LDQvdGD0LLQsNC90L3RjyDRgdC10LDQvdGB0ZbQsi4iICJSZWFjdCwgVHlwZVNjcmlwdCAoU1BBKSIgIkJyb3dzZXIiCiAgICAgICAgICAgIGFwaSA9IGNvbnRhaW5lciAiRmVzdGl2YWwgQVBJIiAi0J/QtdGA0LXQstGW0YDRj9GUINC/0YDQsNCy0LAsINC+0LHRgNC+0LHQu9GP0ZQg0LfQsNGP0LLQutC4INC5INC+0YbRltC90LrQuCwg0L7QsdGH0LjRgdC70Y7RlCDRgNC10LnRgtC40L3QsyDRliDQv9C70LDQvdGD0ZQg0L/QvtC60LDQt9C4LiIgIkphdmEsIFNwcmluZyBCb290ICjQvNC+0LTRg9C70YzQvdC40Lkg0LzQvtC90L7Qu9GW0YIpIgogICAgICAgICAgICBkYiA9IGNvbnRhaW5lciAi0JHQsNC30LAg0LTQsNC90LjRhSBmaWxtX2Zlc3RpdmFsIiAi0JrQvtGA0LjRgdGC0YPQstCw0YfRliwg0YTRltC70YzQvNC4LCDQt9Cw0Y/QstC60LgsINC/0YDQuNC30L3QsNGH0LXQvdC90Y8sINC+0YbRltC90LrQuCwg0LrRgNC40YLQtdGA0ZbRlywg0LrRltC90L7Qt9Cw0LvQuCDRgtCwINGB0LXQsNC90YHQuC4iICJQb3N0Z3JlU1FMIiAiRGF0YWJhc2UiCiAgICAgICAgICAgIGJhY2t1cEpvYiA9IGNvbnRhaW5lciAi0KHQu9GD0LbQsdCwINGA0LXQt9C10YDQstC90L7Qs9C+INC60L7Qv9GW0Y7QstCw0L3QvdGPIiAi0JrQvtC20L3RliAxMiDQs9C+0LTQuNC9INGB0YLQstC+0YDRjtGUINGA0LXQt9C10YDQstC90YMg0LrQvtC/0ZbRjiDQsdCw0LfQuCDQtNCw0L3QuNGFINC3INC+0YbRltC90LrQsNC80Lgg0LbRg9GA0ZYuIiAiY3JvbiwgcGdfZHVtcCIKICAgICAgICAgICAgYmFja3VwU3RvcmUgPSBjb250YWluZXIgItCh0YXQvtCy0LjRidC1INGA0LXQt9C10YDQstC90LjRhSDQutC+0L/RltC5IiAi0JfQsdC10YDRltCz0LDRlCDQvtC60YDQtdC80ZYg0LrQvtC/0ZbRlyDQsdCw0LfQuCDQtNCw0L3QuNGFINC00LvRjyDQstGW0LTQvdC+0LLQu9C10L3QvdGPLiIgItCk0LDQudC70L7QstC1INGB0YXQvtCy0LjRidC1LCBTRlRQIiAiQmFja3VwU3RvcmUiCiAgICAgICAgfQoKICAgICAgICBhdXRob3IgLT4gd2ViICLQl9Cw0L/QvtCy0L3RjtGUINC5INC/0L7QtNCw0ZQg0LfQsNGP0LLQutGDIiAiSFRUUFMiCiAgICAgICAganVyb3IgLT4gd2ViICLQn9C10YDQtdCz0LvRj9C00LDRlCDQv9GA0LjQt9C90LDRh9C10L3QvdGPINGC0LAg0L7RhtGW0L3RjtGUINGE0ZbQu9GM0LzQuCIgIkhUVFBTIgogICAgICAgIGRpcmVjdG9yIC0+IHdlYiAi0KDQvtC30LPQu9GP0LTQsNGUINC30LDRj9Cy0LrQuCwg0L/RgNC40LfQvdCw0YfQsNGUINC20YPRgNGWLCDQv9C10YDQtdCz0LvRj9C00LDRlCDRgNC10LnRgtC40L3QsyDRliDQv9C70LDQvdGD0ZQg0YHQtdCw0L3RgdC4IiAiSFRUUFMiCiAgICAgICAgd2ViIC0+IGlkZW50aXR5ICLQodC/0YDRj9C80L7QstGD0ZQg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDQvdCwINCy0YXRltC0IiAiT0lEQy9IVFRQUyIKICAgICAgICB3ZWIgLT4gYXBpICLQndCw0LTRgdC40LvQsNGUINC30LDQv9C40YLQuCDQtyDQtNCw0L3QuNC80Lgg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDRgtCwINGC0L7QutC10L3QvtC8IiAiSlNPTi9IVFRQUyIKICAgICAgICBhcGkgLT4gaWRlbnRpdHkgItCe0YLRgNC40LzRg9GUINCy0ZbQtNC60YDQuNGC0ZYg0LrQu9GO0YfRliDQtNC70Y8g0L/QtdGA0LXQstGW0YDQutC4INGC0L7QutC10L3QsCIgIkpXS1MvSFRUUFMiCiAgICAgICAgYXBpIC0+IHZpZGVvICLQn9C10YDQtdCy0ZbRgNGP0ZQg0LTQvtGB0YLRg9C/INC00L4g0YHQutGA0LjQvdC10YDQsCIgIkhUVFBTIgogICAgICAgIGFwaSAtPiBtYWlsICLQn9C10YDQtdC00LDRlCDQu9C40YHRgiDQv9GW0YHQu9GPINC30LzRltC90Lgg0YHRgtCw0YLRg9GB0YMg0LfQsNGP0LLQutC4IiAiU01UUC9TVEFSVFRMUyIKICAgICAgICBhcGkgLT4gZGIgItCn0LjRgtCw0ZQg0YLQsCDQt9Cx0LXRgNGW0LPQsNGUINC00LDQvdGWINC60ZbQvdC+0YTQtdGB0YLQuNCy0LDQu9GOIiAiUG9zdGdyZVNRTC9UQ1AiCiAgICAgICAgYmFja3VwSm9iIC0+IGRiICLQl9GH0LjRgtGD0ZQg0LTQsNC90ZYg0LTQu9GPINGA0LXQt9C10YDQstC90L7RlyDQutC+0L/RltGXIiAiUG9zdGdyZVNRTC9UQ1AiCiAgICAgICAgYmFja3VwSm9iIC0+IGJhY2t1cFN0b3JlICLQl9Cw0L/QuNGB0YPRlCDQsNGA0YXRltCyINGW0Lcg0LTQsNGC0L7RjiDRgtCwINGH0LDRgdC+0LwiICJTRlRQL1NTSCIKICAgIH0KCiAgICB2aWV3cyB7CiAgICAgICAgc3lzdGVtQ29udGV4dCBmZXN0aXZhbCAiQ29udGV4dCIgItCU0ZbQsNCz0YDQsNC80LAg0YHQuNGB0YLQtdC80L3QvtCz0L4g0LrQvtC90YLQtdC60YHRgtGDINCG0KEg0LrRltC90L7RhNC10YHRgtC40LLQsNC70Y4iIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgfQoKICAgICAgICBjb250YWluZXIgZmVzdGl2YWwgIkNvbnRhaW5lcnMiICLQlNGW0LDQs9GA0LDQvNCwINC60L7QvdGC0LXQudC90LXRgNGW0LIg0IbQoSDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgZXhjbHVkZSByZWxhdGlvbnNoaXA9PW1haWwtPmF1dGhvcgogICAgICAgIH0KCiAgICAgICAgc3R5bGVzIHsKICAgICAgICAgICAgZWxlbWVudCAiUGVyc29uIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBQZXJzb24KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzA4NDI3YgogICAgICAgICAgICAgICAgY29sb3IgI0ZGRkZGRgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIlNvZnR3YXJlIFN5c3RlbSIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjNDM4ZGQ1CiAgICAgICAgICAgICAgICBjb2xvciAjRkZGRkZGCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiRXh0ZXJuYWwiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzhiOGI4YgogICAgICAgICAgICAgICAgY29sb3IgI0ZGRkZGRgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkNvbnRhaW5lciIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjNDM4ZGQ1CiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQnJvd3NlciIgewogICAgICAgICAgICAgICAgc2hhcGUgV2ViQnJvd3NlcgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkRhdGFiYXNlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBDeWxpbmRlcgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkJhY2t1cFN0b3JlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBGb2xkZXIKICAgICAgICAgICAgfQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIlJlbGF0aW9uc2hpcCIgewogICAgICAgICAgICAgICAgc3R5bGUgZGFzaGVkCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cn0="
   },
   "views" : {
     "configuration" : {
-      "lastSavedView" : "Context",
+      "lastSavedView" : "Containers",
       "metadataSymbols" : "SquareBrackets",
       "styles" : {
         "elements" : [ {
+          "shape" : "Folder",
+          "tag" : "BackupStore"
+        }, {
+          "shape" : "WebBrowser",
+          "tag" : "Browser"
+        }, {
+          "background" : "#438dd5",
           "color" : "#ffffff",
-          "tag" : "Element"
+          "tag" : "Container"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
         }, {
           "background" : "#8b8b8b",
+          "color" : "#ffffff",
           "tag" : "External"
         }, {
           "background" : "#08427b",
+          "color" : "#ffffff",
           "shape" : "Person",
           "tag" : "Person"
         }, {
           "background" : "#438dd5",
+          "color" : "#ffffff",
           "tag" : "Software System"
         } ],
         "relationships" : [ {
@@ -151,6 +295,132 @@
       },
       "terminology" : { }
     },
+    "containerViews" : [ {
+      "description" : "Діаграма контейнерів ІС кінофестивалю",
+      "dimensions" : {
+        "height" : 2878,
+        "width" : 3270
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 200,
+        "y" : 1143
+      }, {
+        "id" : "2",
+        "x" : 200,
+        "y" : 1595
+      }, {
+        "id" : "3",
+        "x" : 200,
+        "y" : 2173
+      }, {
+        "id" : "5",
+        "x" : 960,
+        "y" : 475
+      }, {
+        "id" : "6",
+        "x" : 1830,
+        "y" : 580
+      }, {
+        "id" : "7",
+        "x" : 2485,
+        "y" : 885
+      }, {
+        "id" : "15",
+        "x" : 990,
+        "y" : 1566
+      }, {
+        "id" : "16",
+        "x" : 1780,
+        "y" : 1618
+      }, {
+        "id" : "17",
+        "x" : 2585,
+        "y" : 1575
+      }, {
+        "id" : "18",
+        "x" : 1780,
+        "y" : 2191
+      }, {
+        "id" : "19",
+        "x" : 2655,
+        "y" : 2195
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: ІС управління програмою кінофестивалю та оцінюванням фільмів",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "20",
+        "vertices" : [ {
+          "x" : 940,
+          "y" : 1343
+        } ]
+      }, {
+        "id" : "21",
+        "vertices" : [ {
+          "x" : 940,
+          "y" : 1795
+        } ]
+      }, {
+        "id" : "22",
+        "vertices" : [ {
+          "x" : 940,
+          "y" : 2373
+        } ]
+      }, {
+        "id" : "23",
+        "vertices" : [ {
+          "x" : 1360,
+          "y" : 1370
+        }, {
+          "x" : 1210,
+          "y" : 1115
+        }, {
+          "x" : 1080,
+          "y" : 930
+        } ]
+      }, {
+        "id" : "24",
+        "vertices" : [ {
+          "x" : 1610,
+          "y" : 1768
+        } ]
+      }, {
+        "id" : "25",
+        "vertices" : [ {
+          "x" : 1580,
+          "y" : 1330
+        } ]
+      }, {
+        "id" : "26",
+        "vertices" : [ {
+          "x" : 2005,
+          "y" : 1170
+        } ]
+      }, {
+        "id" : "27",
+        "vertices" : [ {
+          "x" : 2475,
+          "y" : 1340
+        } ]
+      }, {
+        "id" : "28",
+        "vertices" : [ {
+          "x" : 2400,
+          "y" : 1898
+        } ]
+      }, {
+        "id" : "29",
+        "vertices" : [ {
+          "x" : 2400,
+          "y" : 2080
+        } ]
+      }, {
+        "id" : "30"
+      } ],
+      "softwareSystemId" : "4"
+    } ],
     "systemContextViews" : [ {
       "description" : "Діаграма системного контексту ІС кінофестивалю",
       "dimensions" : {
