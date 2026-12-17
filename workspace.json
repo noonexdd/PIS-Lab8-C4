@@ -3,8 +3,8 @@
   "description" : "Модель C4: від подання заявки до формування програми показів.",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedAgent" : "structurizr/diagrams/fa1892f3-a747-4883-931c-9b603e0f5b6b",
-  "lastModifiedDate" : "2026-12-17T19:44:06Z",
+  "lastModifiedAgent" : "structurizr/diagrams/c514941d-fa01-46ba-ba1d-bf8284a7ca91",
+  "lastModifiedDate" : "2026-12-17T19:56:22Z",
   "lastModifiedUser" : "995732724",
   "model" : {
     "people" : [ {
@@ -97,10 +97,304 @@
           "sourceId" : "15",
           "tags" : "Relationship",
           "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Надсилає запит із токеном",
+          "destinationId" : "31",
+          "id" : "44",
+          "sourceId" : "15",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
         } ],
         "tags" : "Element,Container,Browser",
         "technology" : "React, TypeScript (SPA)"
       }, {
+        "components" : [ {
+          "description" : "Перевіряє право на запит за роллю (UC-01).",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "31",
+          "name" : "Фільтр доступу",
+          "properties" : {
+            "structurizr.dsl.identifier" : "security"
+          },
+          "relationships" : [ {
+            "description" : "Визначає особу й роль",
+            "destinationId" : "35",
+            "id" : "45",
+            "sourceId" : "31",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Дозволяє запит журі або директора",
+            "destinationId" : "32",
+            "id" : "49",
+            "sourceId" : "31",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Дозволяє запит автора або директора",
+            "destinationId" : "33",
+            "id" : "50",
+            "sourceId" : "31",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Дозволяє запит директора",
+            "destinationId" : "34",
+            "id" : "51",
+            "sourceId" : "31",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring Security"
+        }, {
+          "description" : "Приймає запити журі й директора (UC-05–UC-08).",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "32",
+          "name" : "Контролер оцінювання",
+          "properties" : {
+            "structurizr.dsl.identifier" : "reviewCtl"
+          },
+          "relationships" : [ {
+            "description" : "Передає запит щодо оцінювання",
+            "destinationId" : "36",
+            "id" : "52",
+            "sourceId" : "32",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring MVC"
+        }, {
+          "description" : "Приймає заявку або рішення про допуск (UC-02–UC-04).",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "33",
+          "name" : "Контролер заявок",
+          "properties" : {
+            "structurizr.dsl.identifier" : "entryCtl"
+          },
+          "relationships" : [ {
+            "description" : "Передає заявку або рішення",
+            "destinationId" : "37",
+            "id" : "53",
+            "sourceId" : "33",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring MVC"
+        }, {
+          "description" : "Приймає параметри сеансу (UC-09).",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "34",
+          "name" : "Контролер розкладу",
+          "properties" : {
+            "structurizr.dsl.identifier" : "showCtl"
+          },
+          "relationships" : [ {
+            "description" : "Передає параметри сеансу",
+            "destinationId" : "38",
+            "id" : "54",
+            "sourceId" : "34",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring MVC"
+        }, {
+          "description" : "Зіставляє особу Google з місцевою роллю (UC-01).",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "35",
+          "name" : "Ідентифікація користувача",
+          "properties" : {
+            "structurizr.dsl.identifier" : "accounts"
+          },
+          "relationships" : [ {
+            "description" : "Перевіряє токен Google",
+            "destinationId" : "40",
+            "id" : "46",
+            "sourceId" : "35",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Знаходить користувача",
+            "destinationId" : "41",
+            "id" : "47",
+            "sourceId" : "35",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Java, Spring"
+        }, {
+          "description" : "Розподіляє фільми, обробляє бали й формує рейтинг (UC-05–UC-08).",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "36",
+          "name" : "Керування оцінюванням",
+          "properties" : {
+            "structurizr.dsl.identifier" : "reviews"
+          },
+          "relationships" : [ {
+            "description" : "Читає призначення й критерії, записує призначення та бали",
+            "destinationId" : "41",
+            "id" : "55",
+            "sourceId" : "36",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Java, Spring"
+        }, {
+          "description" : "Перевіряє заявки й фіксує рішення директора (UC-02–UC-04).",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "37",
+          "name" : "Керування заявками",
+          "properties" : {
+            "structurizr.dsl.identifier" : "entries"
+          },
+          "relationships" : [ {
+            "description" : "Перевіряє доступ до відео",
+            "destinationId" : "42",
+            "id" : "56",
+            "sourceId" : "37",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Зберігає фільм і заявку",
+            "destinationId" : "41",
+            "id" : "58",
+            "sourceId" : "37",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Сповіщає після рішення",
+            "destinationId" : "43",
+            "id" : "59",
+            "sourceId" : "37",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Java, Spring"
+        }, {
+          "description" : "Зберігає сеанс і зміну статусу в одній транзакції (UC-09).",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "38",
+          "name" : "Планування сеансів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "shows"
+          },
+          "relationships" : [ {
+            "description" : "Перевіряє інтервал показу",
+            "destinationId" : "39",
+            "id" : "60",
+            "sourceId" : "38",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Записує сеанс і статус заявки",
+            "destinationId" : "41",
+            "id" : "62",
+            "sourceId" : "38",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Сповіщає після зміни статусу",
+            "destinationId" : "43",
+            "id" : "63",
+            "sourceId" : "38",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Java, Spring"
+        }, {
+          "description" : "Шукає перетин інтервалів із технічним вікном (UC-10).",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "39",
+          "name" : "Перевірка доступності залу",
+          "properties" : {
+            "structurizr.dsl.identifier" : "availability"
+          },
+          "relationships" : [ {
+            "description" : "Читає сеанси залу",
+            "destinationId" : "41",
+            "id" : "61",
+            "sourceId" : "39",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Java"
+        }, {
+          "description" : "Отримує ключі й перевіряє токен (UC-01).",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "40",
+          "name" : "Адаптер Google",
+          "properties" : {
+            "structurizr.dsl.identifier" : "googleKeys"
+          },
+          "relationships" : [ {
+            "description" : "Отримує відкриті ключі",
+            "destinationId" : "5",
+            "id" : "48",
+            "sourceId" : "40",
+            "tags" : "Relationship",
+            "technology" : "JWKS/HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring Security, JOSE"
+        }, {
+          "description" : "Читають і зберігають дані фестивалю (UC-01–UC-10).",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "41",
+          "name" : "Репозиторії PostgreSQL",
+          "properties" : {
+            "structurizr.dsl.identifier" : "repos"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує дані",
+            "destinationId" : "17",
+            "id" : "65",
+            "sourceId" : "41",
+            "tags" : "Relationship",
+            "technology" : "PostgreSQL/TCP"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring Data JPA"
+        }, {
+          "description" : "Перевіряє посилання й пароль за наявності (UC-02, UC-03).",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "42",
+          "name" : "Адаптер відеоплатформи",
+          "properties" : {
+            "structurizr.dsl.identifier" : "screeners"
+          },
+          "relationships" : [ {
+            "description" : "Запитує доступ до скринера",
+            "destinationId" : "6",
+            "id" : "57",
+            "sourceId" : "42",
+            "tags" : "Relationship",
+            "technology" : "HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Spring RestClient"
+        }, {
+          "description" : "Надсилає автору новий статус заявки (UC-11).",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "43",
+          "name" : "Адаптер SMTP",
+          "properties" : {
+            "structurizr.dsl.identifier" : "letters"
+          },
+          "relationships" : [ {
+            "description" : "Передає лист автору",
+            "destinationId" : "7",
+            "id" : "64",
+            "sourceId" : "43",
+            "tags" : "Relationship",
+            "technology" : "SMTP/STARTTLS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "JavaMailSender"
+        } ],
         "description" : "Перевіряє права, обробляє заявки й оцінки, обчислює рейтинг і планує покази.",
         "documentation" : { },
         "id" : "16",
@@ -252,13 +546,226 @@
   "properties" : {
     "structurizr.inspection.info" : "0",
     "structurizr.inspection.ignore" : "0",
-    "structurizr.inspection.error" : "10",
+    "structurizr.inspection.error" : "27",
     "structurizr.inspection.warning" : "0",
-    "structurizr.dsl" : "d29ya3NwYWNlICLQhtChINGD0L/RgNCw0LLQu9GW0L3QvdGPINC/0YDQvtCz0YDQsNC80L7RjiDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiDRgtCwINC+0YbRltC90Y7QstCw0L3QvdGP0Lwg0YTRltC70YzQvNGW0LIiICLQnNC+0LTQtdC70YwgQzQ6INCy0ZbQtCDQv9C+0LTQsNC90L3RjyDQt9Cw0Y/QstC60Lgg0LTQviDRhNC+0YDQvNGD0LLQsNC90L3RjyDQv9GA0L7Qs9GA0LDQvNC4INC/0L7QutCw0LfRltCyLiIgewogICAgIWltcGxpZWRSZWxhdGlvbnNoaXBzIGZhbHNlCgogICAgbW9kZWwgewogICAgICAgIC8vINCa0L7QvdC60YDQtdGC0L3RliDRgNC+0LvRliDQtyDQm9CgIOKEliA2LiDQodC/0ZbQu9GM0L3QuNC5INCw0LrRgtC+0YAgwqvQmtC+0YDQuNGB0YLRg9Cy0LDRh8K7INGX0YUg0YPQt9Cw0LPQsNC70YzQvdGO0ZQuCiAgICAgICAgYXV0aG9yID0gcGVyc29uICLQkNCy0YLQvtGAINGE0ZbQu9GM0LzRgyIgItCX0LDRj9Cy0LvRj9GUINGE0ZbQu9GM0Lwg0L3QsCDRg9GH0LDRgdGC0Ywg0YMg0LrRltC90L7RhNC10YHRgtC40LLQsNC70ZYuIgogICAgICAgIGp1cm9yID0gcGVyc29uICLQp9C70LXQvSDQttGD0YDRliIgItCe0YbRltC90Y7RlCDQv9GA0LjQt9C90LDRh9C10L3RliDQudC+0LzRgyDRhNGW0LvRjNC80LgsINC90LUg0LHQsNGH0LDRh9C4INC+0YbRltC90L7QuiDQutC+0LvQtdCzLiIKICAgICAgICBkaXJlY3RvciA9IHBlcnNvbiAi0J/RgNC+0LPRgNCw0LzQvdC40Lkg0LTQuNGA0LXQutGC0L7RgCIgItCS0ZbQtNCx0LjRgNCw0ZQg0YTRltC70YzQvNC4INGC0LAg0YTQvtGA0LzRg9GUINC/0YDQvtCz0YDQsNC80YMg0L/QvtC60LDQt9GW0LIuIgoKICAgICAgICBmZXN0aXZhbCA9IHNvZnR3YXJlU3lzdGVtICLQhtChINGD0L/RgNCw0LLQu9GW0L3QvdGPINC/0YDQvtCz0YDQsNC80L7RjiDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiDRgtCwINC+0YbRltC90Y7QstCw0L3QvdGP0Lwg0YTRltC70YzQvNGW0LIiICLQoNC10ZTRgdGC0YDRg9GUINC30LDRj9Cy0LrQuCwg0L7QsdGH0LjRgdC70Y7RlCDRgNC10LnRgtC40L3QsyDRliDQv9C10YDQtdCy0ZbRgNGP0ZQg0YDQvtC30LrQu9Cw0LQg0L/QvtC60LDQt9GW0LIg0L3QsCDQutC+0L3RhNC70ZbQutGC0LguIgoKICAgICAgICAvLyDQl9C+0LLQvdGW0YjQvdGWINGB0LjRgdGC0LXQvNC4OiBVQy0wMSwgVUMtMDIg0YLQsCBVQy0xMS4KICAgICAgICBpZGVudGl0eSA9IHNvZnR3YXJlU3lzdGVtICLQodC70YPQttCx0LAg0LLRhdC+0LTRgyBHb29nbGUiICLQn9GW0LTRgtCy0LXRgNC00LbRg9GUINC+0YHQvtCx0YMg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDQt9CwINC50L7Qs9C+INC+0LHQu9GW0LrQvtCy0LjQvCDQt9Cw0L/QuNGB0L7QvC4iICJFeHRlcm5hbCIKICAgICAgICB2aWRlbyA9IHNvZnR3YXJlU3lzdGVtICLQl9C+0LLQvdGW0YjQvdGPINCy0ZbQtNC10L7Qv9C70LDRgtGE0L7RgNC80LAiICLQl9Cx0LXRgNGW0LPQsNGUINCy0ZbQtNC10L7QvNCw0YLQtdGA0ZbQsNC70Lgg0YLQsCDQv9C10YDQtdCy0ZbRgNGP0ZQg0LTQvtGB0YLRg9C/INC00L4g0L3QuNGFLiIgIkV4dGVybmFsIgogICAgICAgIG1haWwgPSBzb2Z0d2FyZVN5c3RlbSAi0JfQvtCy0L3RltGI0L3RjyDQv9C+0YjRgtC+0LLQsCDRgdC70YPQttCx0LAiICLQn9GA0LjQudC80LDRlCDRgtCwINC00L7RgdGC0LDQstC70Y/RlCDQtdC70LXQutGC0YDQvtC90L3RliDQu9C40YHRgtC4INCw0LLRgtC+0YDQsNC8LiIgIkV4dGVybmFsIgoKICAgICAgICBhdXRob3IgLT4gZmVzdGl2YWwgItCf0L7QtNCw0ZQg0LfQsNGP0LLQutGDINC3INCy0ZbQtNC+0LzQvtGB0YLRj9C80Lgg0L/RgNC+INGE0ZbQu9GM0Lwg0ZYg0L/QvtGB0LjQu9Cw0L3QvdGP0Lwg0L3QsCDQstGW0LTQtdC+IgogICAgICAgIGp1cm9yIC0+IGZlc3RpdmFsICLQn9C10YDQtdCz0LvRj9C00LDRlCDQv9GA0LjQt9C90LDRh9C10L3RliDRhNGW0LvRjNC80Lgg0YLQsCDQstC40YHRgtCw0LLQu9GP0ZQg0LHQsNC70Lgg0LfQsCDQutGA0LjRgtC10YDRltGP0LzQuCIKICAgICAgICBkaXJlY3RvciAtPiBmZXN0aXZhbCAi0KDQvtC30LPQu9GP0LTQsNGUINC30LDRj9Cy0LrQuCwg0L/RgNC40LfQvdCw0YfQsNGUINGE0ZbQu9GM0LzQuCDQttGD0YDRliwg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0YDQtdC50YLQuNC90LMg0ZYg0L/Qu9Cw0L3Rg9GUINGB0LXQsNC90YHQuCIKICAgICAgICBmZXN0aXZhbCAtPiBpZGVudGl0eSAi0JfQsNC/0LjRgtGD0ZQg0L/RltC00YLQstC10YDQtNC20LXQvdC90Y8g0L7RgdC+0LHQuCDQv9GW0LQg0YfQsNGBINCy0YXQvtC00YMiCiAgICAgICAgZmVzdGl2YWwgLT4gdmlkZW8gItCf0LXRgNC10LLRltGA0Y/RlCDQtNC+0YHRgtGD0L8g0LTQviDQstGW0LTQtdC+INC30LAg0L/QvtGB0LjQu9Cw0L3QvdGP0Lwg0ZbQtyDQt9Cw0Y/QstC60LgiCiAgICAgICAgZmVzdGl2YWwgLT4gbWFpbCAi0J/QtdGA0LXQtNCw0ZQg0LvQuNGB0YIg0L/RgNC+INC30LzRltC90YMg0YHRgtCw0YLRg9GB0YMg0LfQsNGP0LLQutC4IgogICAgICAgIG1haWwgLT4gYXV0aG9yICLQlNC+0YHRgtCw0LLQu9GP0ZQg0L/QvtCy0ZbQtNC+0LzQu9C10L3QvdGPINC/0YDQviDQvdC+0LLQuNC5INGB0YLQsNGC0YPRgSDQt9Cw0Y/QstC60LgiCgogICAgICAgIC8vIEMyLiDQoNC+0LfQutGA0LjQstCw0ZTQvNC+INC90LDRj9Cy0L3RgyDRgdC40YHRgtC10LzRgywg0LfQsdC10YDRltCz0LDRjtGH0Lgg0L/QvtGA0Y/QtNC+0Log0LXQu9C10LzQtdC90YLRltCyIEMxLgogICAgICAgICFlbGVtZW50IGZlc3RpdmFsIHsKICAgICAgICAgICAgd2ViID0gY29udGFpbmVyICLQktC10LHQt9Cw0YHRgtC+0YHRg9C90L7QuiIgItCk0L7RgNC80Lgg0L/QvtC00LDQvdC90Y8g0LfQsNGP0LLQvtC6LCDQvtGG0ZbQvdGO0LLQsNC90L3Rjywg0L/QtdGA0LXQs9C70Y/QtNGDINGA0LXQudGC0LjQvdCz0YMg0YLQsCDQv9C70LDQvdGD0LLQsNC90L3RjyDRgdC10LDQvdGB0ZbQsi4iICJSZWFjdCwgVHlwZVNjcmlwdCAoU1BBKSIgIkJyb3dzZXIiCiAgICAgICAgICAgIGFwaSA9IGNvbnRhaW5lciAiRmVzdGl2YWwgQVBJIiAi0J/QtdGA0LXQstGW0YDRj9GUINC/0YDQsNCy0LAsINC+0LHRgNC+0LHQu9GP0ZQg0LfQsNGP0LLQutC4INC5INC+0YbRltC90LrQuCwg0L7QsdGH0LjRgdC70Y7RlCDRgNC10LnRgtC40L3QsyDRliDQv9C70LDQvdGD0ZQg0L/QvtC60LDQt9C4LiIgIkphdmEsIFNwcmluZyBCb290ICjQvNC+0LTRg9C70YzQvdC40Lkg0LzQvtC90L7Qu9GW0YIpIgogICAgICAgICAgICBkYiA9IGNvbnRhaW5lciAi0JHQsNC30LAg0LTQsNC90LjRhSBmaWxtX2Zlc3RpdmFsIiAi0JrQvtGA0LjRgdGC0YPQstCw0YfRliwg0YTRltC70YzQvNC4LCDQt9Cw0Y/QstC60LgsINC/0YDQuNC30L3QsNGH0LXQvdC90Y8sINC+0YbRltC90LrQuCwg0LrRgNC40YLQtdGA0ZbRlywg0LrRltC90L7Qt9Cw0LvQuCDRgtCwINGB0LXQsNC90YHQuC4iICJQb3N0Z3JlU1FMIiAiRGF0YWJhc2UiCiAgICAgICAgICAgIGJhY2t1cEpvYiA9IGNvbnRhaW5lciAi0KHQu9GD0LbQsdCwINGA0LXQt9C10YDQstC90L7Qs9C+INC60L7Qv9GW0Y7QstCw0L3QvdGPIiAi0JrQvtC20L3RliAxMiDQs9C+0LTQuNC9INGB0YLQstC+0YDRjtGUINGA0LXQt9C10YDQstC90YMg0LrQvtC/0ZbRjiDQsdCw0LfQuCDQtNCw0L3QuNGFINC3INC+0YbRltC90LrQsNC80Lgg0LbRg9GA0ZYuIiAiY3JvbiwgcGdfZHVtcCIKICAgICAgICAgICAgYmFja3VwU3RvcmUgPSBjb250YWluZXIgItCh0YXQvtCy0LjRidC1INGA0LXQt9C10YDQstC90LjRhSDQutC+0L/RltC5IiAi0JfQsdC10YDRltCz0LDRlCDQvtC60YDQtdC80ZYg0LrQvtC/0ZbRlyDQsdCw0LfQuCDQtNCw0L3QuNGFINC00LvRjyDQstGW0LTQvdC+0LLQu9C10L3QvdGPLiIgItCk0LDQudC70L7QstC1INGB0YXQvtCy0LjRidC1LCBTRlRQIiAiQmFja3VwU3RvcmUiCiAgICAgICAgfQoKICAgICAgICBhdXRob3IgLT4gd2ViICLQl9Cw0L/QvtCy0L3RjtGUINC5INC/0L7QtNCw0ZQg0LfQsNGP0LLQutGDIiAiSFRUUFMiCiAgICAgICAganVyb3IgLT4gd2ViICLQn9C10YDQtdCz0LvRj9C00LDRlCDQv9GA0LjQt9C90LDRh9C10L3QvdGPINGC0LAg0L7RhtGW0L3RjtGUINGE0ZbQu9GM0LzQuCIgIkhUVFBTIgogICAgICAgIGRpcmVjdG9yIC0+IHdlYiAi0KDQvtC30LPQu9GP0LTQsNGUINC30LDRj9Cy0LrQuCwg0L/RgNC40LfQvdCw0YfQsNGUINC20YPRgNGWLCDQv9C10YDQtdCz0LvRj9C00LDRlCDRgNC10LnRgtC40L3QsyDRliDQv9C70LDQvdGD0ZQg0YHQtdCw0L3RgdC4IiAiSFRUUFMiCiAgICAgICAgd2ViIC0+IGlkZW50aXR5ICLQodC/0YDRj9C80L7QstGD0ZQg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDQvdCwINCy0YXRltC0IiAiT0lEQy9IVFRQUyIKICAgICAgICB3ZWIgLT4gYXBpICLQndCw0LTRgdC40LvQsNGUINC30LDQv9C40YLQuCDQtyDQtNCw0L3QuNC80Lgg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDRgtCwINGC0L7QutC10L3QvtC8IiAiSlNPTi9IVFRQUyIKICAgICAgICBhcGkgLT4gaWRlbnRpdHkgItCe0YLRgNC40LzRg9GUINCy0ZbQtNC60YDQuNGC0ZYg0LrQu9GO0YfRliDQtNC70Y8g0L/QtdGA0LXQstGW0YDQutC4INGC0L7QutC10L3QsCIgIkpXS1MvSFRUUFMiCiAgICAgICAgYXBpIC0+IHZpZGVvICLQn9C10YDQtdCy0ZbRgNGP0ZQg0LTQvtGB0YLRg9C/INC00L4g0YHQutGA0LjQvdC10YDQsCIgIkhUVFBTIgogICAgICAgIGFwaSAtPiBtYWlsICLQn9C10YDQtdC00LDRlCDQu9C40YHRgiDQv9GW0YHQu9GPINC30LzRltC90Lgg0YHRgtCw0YLRg9GB0YMg0LfQsNGP0LLQutC4IiAiU01UUC9TVEFSVFRMUyIKICAgICAgICBhcGkgLT4gZGIgItCn0LjRgtCw0ZQg0YLQsCDQt9Cx0LXRgNGW0LPQsNGUINC00LDQvdGWINC60ZbQvdC+0YTQtdGB0YLQuNCy0LDQu9GOIiAiUG9zdGdyZVNRTC9UQ1AiCiAgICAgICAgYmFja3VwSm9iIC0+IGRiICLQl9GH0LjRgtGD0ZQg0LTQsNC90ZYg0LTQu9GPINGA0LXQt9C10YDQstC90L7RlyDQutC+0L/RltGXIiAiUG9zdGdyZVNRTC9UQ1AiCiAgICAgICAgYmFja3VwSm9iIC0+IGJhY2t1cFN0b3JlICLQl9Cw0L/QuNGB0YPRlCDQsNGA0YXRltCyINGW0Lcg0LTQsNGC0L7RjiDRgtCwINGH0LDRgdC+0LwiICJTRlRQL1NTSCIKICAgIH0KCiAgICB2aWV3cyB7CiAgICAgICAgc3lzdGVtQ29udGV4dCBmZXN0aXZhbCAiQ29udGV4dCIgItCU0ZbQsNCz0YDQsNC80LAg0YHQuNGB0YLQtdC80L3QvtCz0L4g0LrQvtC90YLQtdC60YHRgtGDINCG0KEg0LrRltC90L7RhNC10YHRgtC40LLQsNC70Y4iIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgfQoKICAgICAgICBjb250YWluZXIgZmVzdGl2YWwgIkNvbnRhaW5lcnMiICLQlNGW0LDQs9GA0LDQvNCwINC60L7QvdGC0LXQudC90LXRgNGW0LIg0IbQoSDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgZXhjbHVkZSByZWxhdGlvbnNoaXA9PW1haWwtPmF1dGhvcgogICAgICAgIH0KCiAgICAgICAgc3R5bGVzIHsKICAgICAgICAgICAgZWxlbWVudCAiUGVyc29uIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBQZXJzb24KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzA4NDI3YgogICAgICAgICAgICAgICAgY29sb3IgI0ZGRkZGRgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIlNvZnR3YXJlIFN5c3RlbSIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjNDM4ZGQ1CiAgICAgICAgICAgICAgICBjb2xvciAjRkZGRkZGCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiRXh0ZXJuYWwiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzhiOGI4YgogICAgICAgICAgICAgICAgY29sb3IgI0ZGRkZGRgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkNvbnRhaW5lciIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjNDM4ZGQ1CiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQnJvd3NlciIgewogICAgICAgICAgICAgICAgc2hhcGUgV2ViQnJvd3NlcgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkRhdGFiYXNlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBDeWxpbmRlcgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkJhY2t1cFN0b3JlIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBGb2xkZXIKICAgICAgICAgICAgfQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIlJlbGF0aW9uc2hpcCIgewogICAgICAgICAgICAgICAgc3R5bGUgZGFzaGVkCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cn0="
+    "structurizr.dsl" : "d29ya3NwYWNlICLQhtChINGD0L/RgNCw0LLQu9GW0L3QvdGPINC/0YDQvtCz0YDQsNC80L7RjiDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiDRgtCwINC+0YbRltC90Y7QstCw0L3QvdGP0Lwg0YTRltC70YzQvNGW0LIiICLQnNC+0LTQtdC70YwgQzQ6INCy0ZbQtCDQv9C+0LTQsNC90L3RjyDQt9Cw0Y/QstC60Lgg0LTQviDRhNC+0YDQvNGD0LLQsNC90L3RjyDQv9GA0L7Qs9GA0LDQvNC4INC/0L7QutCw0LfRltCyLiIgewogICAgIWltcGxpZWRSZWxhdGlvbnNoaXBzIGZhbHNlCgogICAgbW9kZWwgewogICAgICAgIC8vINCa0L7QvdC60YDQtdGC0L3RliDRgNC+0LvRliDQtyDQm9CgIOKEliA2LiDQodC/0ZbQu9GM0L3QuNC5INCw0LrRgtC+0YAgwqvQmtC+0YDQuNGB0YLRg9Cy0LDRh8K7INGX0YUg0YPQt9Cw0LPQsNC70YzQvdGO0ZQuCiAgICAgICAgYXV0aG9yID0gcGVyc29uICLQkNCy0YLQvtGAINGE0ZbQu9GM0LzRgyIgItCX0LDRj9Cy0LvRj9GUINGE0ZbQu9GM0Lwg0L3QsCDRg9GH0LDRgdGC0Ywg0YMg0LrRltC90L7RhNC10YHRgtC40LLQsNC70ZYuIgogICAgICAgIGp1cm9yID0gcGVyc29uICLQp9C70LXQvSDQttGD0YDRliIgItCe0YbRltC90Y7RlCDQv9GA0LjQt9C90LDRh9C10L3RliDQudC+0LzRgyDRhNGW0LvRjNC80LgsINC90LUg0LHQsNGH0LDRh9C4INC+0YbRltC90L7QuiDQutC+0LvQtdCzLiIKICAgICAgICBkaXJlY3RvciA9IHBlcnNvbiAi0J/RgNC+0LPRgNCw0LzQvdC40Lkg0LTQuNGA0LXQutGC0L7RgCIgItCS0ZbQtNCx0LjRgNCw0ZQg0YTRltC70YzQvNC4INGC0LAg0YTQvtGA0LzRg9GUINC/0YDQvtCz0YDQsNC80YMg0L/QvtC60LDQt9GW0LIuIgoKICAgICAgICBmZXN0aXZhbCA9IHNvZnR3YXJlU3lzdGVtICLQhtChINGD0L/RgNCw0LLQu9GW0L3QvdGPINC/0YDQvtCz0YDQsNC80L7RjiDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiDRgtCwINC+0YbRltC90Y7QstCw0L3QvdGP0Lwg0YTRltC70YzQvNGW0LIiICLQoNC10ZTRgdGC0YDRg9GUINC30LDRj9Cy0LrQuCwg0L7QsdGH0LjRgdC70Y7RlCDRgNC10LnRgtC40L3QsyDRliDQv9C10YDQtdCy0ZbRgNGP0ZQg0YDQvtC30LrQu9Cw0LQg0L/QvtC60LDQt9GW0LIg0L3QsCDQutC+0L3RhNC70ZbQutGC0LguIgoKICAgICAgICAvLyDQl9C+0LLQvdGW0YjQvdGWINGB0LjRgdGC0LXQvNC4OiBVQy0wMSwgVUMtMDIg0YLQsCBVQy0xMS4KICAgICAgICBpZGVudGl0eSA9IHNvZnR3YXJlU3lzdGVtICLQodC70YPQttCx0LAg0LLRhdC+0LTRgyBHb29nbGUiICLQn9GW0LTRgtCy0LXRgNC00LbRg9GUINC+0YHQvtCx0YMg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDQt9CwINC50L7Qs9C+INC+0LHQu9GW0LrQvtCy0LjQvCDQt9Cw0L/QuNGB0L7QvC4iICJFeHRlcm5hbCIKICAgICAgICB2aWRlbyA9IHNvZnR3YXJlU3lzdGVtICLQl9C+0LLQvdGW0YjQvdGPINCy0ZbQtNC10L7Qv9C70LDRgtGE0L7RgNC80LAiICLQl9Cx0LXRgNGW0LPQsNGUINCy0ZbQtNC10L7QvNCw0YLQtdGA0ZbQsNC70Lgg0YLQsCDQv9C10YDQtdCy0ZbRgNGP0ZQg0LTQvtGB0YLRg9C/INC00L4g0L3QuNGFLiIgIkV4dGVybmFsIgogICAgICAgIG1haWwgPSBzb2Z0d2FyZVN5c3RlbSAi0JfQvtCy0L3RltGI0L3RjyDQv9C+0YjRgtC+0LLQsCDRgdC70YPQttCx0LAiICLQn9GA0LjQudC80LDRlCDRgtCwINC00L7RgdGC0LDQstC70Y/RlCDQtdC70LXQutGC0YDQvtC90L3RliDQu9C40YHRgtC4INCw0LLRgtC+0YDQsNC8LiIgIkV4dGVybmFsIgoKICAgICAgICBhdXRob3IgLT4gZmVzdGl2YWwgItCf0L7QtNCw0ZQg0LfQsNGP0LLQutGDINC3INCy0ZbQtNC+0LzQvtGB0YLRj9C80Lgg0L/RgNC+INGE0ZbQu9GM0Lwg0ZYg0L/QvtGB0LjQu9Cw0L3QvdGP0Lwg0L3QsCDQstGW0LTQtdC+IgogICAgICAgIGp1cm9yIC0+IGZlc3RpdmFsICLQn9C10YDQtdCz0LvRj9C00LDRlCDQv9GA0LjQt9C90LDRh9C10L3RliDRhNGW0LvRjNC80Lgg0YLQsCDQstC40YHRgtCw0LLQu9GP0ZQg0LHQsNC70Lgg0LfQsCDQutGA0LjRgtC10YDRltGP0LzQuCIKICAgICAgICBkaXJlY3RvciAtPiBmZXN0aXZhbCAi0KDQvtC30LPQu9GP0LTQsNGUINC30LDRj9Cy0LrQuCwg0L/RgNC40LfQvdCw0YfQsNGUINGE0ZbQu9GM0LzQuCDQttGD0YDRliwg0L/QtdGA0LXQs9C70Y/QtNCw0ZQg0YDQtdC50YLQuNC90LMg0ZYg0L/Qu9Cw0L3Rg9GUINGB0LXQsNC90YHQuCIKICAgICAgICBmZXN0aXZhbCAtPiBpZGVudGl0eSAi0JfQsNC/0LjRgtGD0ZQg0L/RltC00YLQstC10YDQtNC20LXQvdC90Y8g0L7RgdC+0LHQuCDQv9GW0LQg0YfQsNGBINCy0YXQvtC00YMiCiAgICAgICAgZmVzdGl2YWwgLT4gdmlkZW8gItCf0LXRgNC10LLRltGA0Y/RlCDQtNC+0YHRgtGD0L8g0LTQviDQstGW0LTQtdC+INC30LAg0L/QvtGB0LjQu9Cw0L3QvdGP0Lwg0ZbQtyDQt9Cw0Y/QstC60LgiCiAgICAgICAgZmVzdGl2YWwgLT4gbWFpbCAi0J/QtdGA0LXQtNCw0ZQg0LvQuNGB0YIg0L/RgNC+INC30LzRltC90YMg0YHRgtCw0YLRg9GB0YMg0LfQsNGP0LLQutC4IgogICAgICAgIG1haWwgLT4gYXV0aG9yICLQlNC+0YHRgtCw0LLQu9GP0ZQg0L/QvtCy0ZbQtNC+0LzQu9C10L3QvdGPINC/0YDQviDQvdC+0LLQuNC5INGB0YLQsNGC0YPRgSDQt9Cw0Y/QstC60LgiCgogICAgICAgIC8vIEMyLiDQoNC+0LfQutGA0LjQstCw0ZTQvNC+INC90LDRj9Cy0L3RgyDRgdC40YHRgtC10LzRgywg0LfQsdC10YDRltCz0LDRjtGH0Lgg0L/QvtGA0Y/QtNC+0Log0LXQu9C10LzQtdC90YLRltCyIEMxLgogICAgICAgICFlbGVtZW50IGZlc3RpdmFsIHsKICAgICAgICAgICAgd2ViID0gY29udGFpbmVyICLQktC10LHQt9Cw0YHRgtC+0YHRg9C90L7QuiIgItCk0L7RgNC80Lgg0L/QvtC00LDQvdC90Y8g0LfQsNGP0LLQvtC6LCDQvtGG0ZbQvdGO0LLQsNC90L3Rjywg0L/QtdGA0LXQs9C70Y/QtNGDINGA0LXQudGC0LjQvdCz0YMg0YLQsCDQv9C70LDQvdGD0LLQsNC90L3RjyDRgdC10LDQvdGB0ZbQsi4iICJSZWFjdCwgVHlwZVNjcmlwdCAoU1BBKSIgIkJyb3dzZXIiCiAgICAgICAgICAgIGFwaSA9IGNvbnRhaW5lciAiRmVzdGl2YWwgQVBJIiAi0J/QtdGA0LXQstGW0YDRj9GUINC/0YDQsNCy0LAsINC+0LHRgNC+0LHQu9GP0ZQg0LfQsNGP0LLQutC4INC5INC+0YbRltC90LrQuCwg0L7QsdGH0LjRgdC70Y7RlCDRgNC10LnRgtC40L3QsyDRliDQv9C70LDQvdGD0ZQg0L/QvtC60LDQt9C4LiIgIkphdmEsIFNwcmluZyBCb290ICjQvNC+0LTRg9C70YzQvdC40Lkg0LzQvtC90L7Qu9GW0YIpIgogICAgICAgICAgICBkYiA9IGNvbnRhaW5lciAi0JHQsNC30LAg0LTQsNC90LjRhSBmaWxtX2Zlc3RpdmFsIiAi0JrQvtGA0LjRgdGC0YPQstCw0YfRliwg0YTRltC70YzQvNC4LCDQt9Cw0Y/QstC60LgsINC/0YDQuNC30L3QsNGH0LXQvdC90Y8sINC+0YbRltC90LrQuCwg0LrRgNC40YLQtdGA0ZbRlywg0LrRltC90L7Qt9Cw0LvQuCDRgtCwINGB0LXQsNC90YHQuC4iICJQb3N0Z3JlU1FMIiAiRGF0YWJhc2UiCiAgICAgICAgICAgIGJhY2t1cEpvYiA9IGNvbnRhaW5lciAi0KHQu9GD0LbQsdCwINGA0LXQt9C10YDQstC90L7Qs9C+INC60L7Qv9GW0Y7QstCw0L3QvdGPIiAi0JrQvtC20L3RliAxMiDQs9C+0LTQuNC9INGB0YLQstC+0YDRjtGUINGA0LXQt9C10YDQstC90YMg0LrQvtC/0ZbRjiDQsdCw0LfQuCDQtNCw0L3QuNGFINC3INC+0YbRltC90LrQsNC80Lgg0LbRg9GA0ZYuIiAiY3JvbiwgcGdfZHVtcCIKICAgICAgICAgICAgYmFja3VwU3RvcmUgPSBjb250YWluZXIgItCh0YXQvtCy0LjRidC1INGA0LXQt9C10YDQstC90LjRhSDQutC+0L/RltC5IiAi0JfQsdC10YDRltCz0LDRlCDQvtC60YDQtdC80ZYg0LrQvtC/0ZbRlyDQsdCw0LfQuCDQtNCw0L3QuNGFINC00LvRjyDQstGW0LTQvdC+0LLQu9C10L3QvdGPLiIgItCk0LDQudC70L7QstC1INGB0YXQvtCy0LjRidC1LCBTRlRQIiAiQmFja3VwU3RvcmUiCiAgICAgICAgfQoKICAgICAgICBhdXRob3IgLT4gd2ViICLQl9Cw0L/QvtCy0L3RjtGUINC5INC/0L7QtNCw0ZQg0LfQsNGP0LLQutGDIiAiSFRUUFMiCiAgICAgICAganVyb3IgLT4gd2ViICLQn9C10YDQtdCz0LvRj9C00LDRlCDQv9GA0LjQt9C90LDRh9C10L3QvdGPINGC0LAg0L7RhtGW0L3RjtGUINGE0ZbQu9GM0LzQuCIgIkhUVFBTIgogICAgICAgIGRpcmVjdG9yIC0+IHdlYiAi0KDQvtC30LPQu9GP0LTQsNGUINC30LDRj9Cy0LrQuCwg0L/RgNC40LfQvdCw0YfQsNGUINC20YPRgNGWLCDQv9C10YDQtdCz0LvRj9C00LDRlCDRgNC10LnRgtC40L3QsyDRliDQv9C70LDQvdGD0ZQg0YHQtdCw0L3RgdC4IiAiSFRUUFMiCiAgICAgICAgd2ViIC0+IGlkZW50aXR5ICLQodC/0YDRj9C80L7QstGD0ZQg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDQvdCwINCy0YXRltC0IiAiT0lEQy9IVFRQUyIKICAgICAgICB3ZWIgLT4gYXBpICLQndCw0LTRgdC40LvQsNGUINC30LDQv9C40YLQuCDQtyDQtNCw0L3QuNC80Lgg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDRgtCwINGC0L7QutC10L3QvtC8IiAiSlNPTi9IVFRQUyIKICAgICAgICBhcGkgLT4gaWRlbnRpdHkgItCe0YLRgNC40LzRg9GUINCy0ZbQtNC60YDQuNGC0ZYg0LrQu9GO0YfRliDQtNC70Y8g0L/QtdGA0LXQstGW0YDQutC4INGC0L7QutC10L3QsCIgIkpXS1MvSFRUUFMiCiAgICAgICAgYXBpIC0+IHZpZGVvICLQn9C10YDQtdCy0ZbRgNGP0ZQg0LTQvtGB0YLRg9C/INC00L4g0YHQutGA0LjQvdC10YDQsCIgIkhUVFBTIgogICAgICAgIGFwaSAtPiBtYWlsICLQn9C10YDQtdC00LDRlCDQu9C40YHRgiDQv9GW0YHQu9GPINC30LzRltC90Lgg0YHRgtCw0YLRg9GB0YMg0LfQsNGP0LLQutC4IiAiU01UUC9TVEFSVFRMUyIKICAgICAgICBhcGkgLT4gZGIgItCn0LjRgtCw0ZQg0YLQsCDQt9Cx0LXRgNGW0LPQsNGUINC00LDQvdGWINC60ZbQvdC+0YTQtdGB0YLQuNCy0LDQu9GOIiAiUG9zdGdyZVNRTC9UQ1AiCiAgICAgICAgYmFja3VwSm9iIC0+IGRiICLQl9GH0LjRgtGD0ZQg0LTQsNC90ZYg0LTQu9GPINGA0LXQt9C10YDQstC90L7RlyDQutC+0L/RltGXIiAiUG9zdGdyZVNRTC9UQ1AiCiAgICAgICAgYmFja3VwSm9iIC0+IGJhY2t1cFN0b3JlICLQl9Cw0L/QuNGB0YPRlCDQsNGA0YXRltCyINGW0Lcg0LTQsNGC0L7RjiDRgtCwINGH0LDRgdC+0LwiICJTRlRQL1NTSCIKCiAgICAgICAgLy8gQzMuINCj0YHRliDQutC+0LzQv9C+0L3QtdC90YLQuCDQv9GA0LDRhtGO0Y7RgtGMINCyINC+0LTQvdC+0LzRgyDQv9GA0L7RhtC10YHRliBGZXN0aXZhbCBBUEkuCiAgICAgICAgIWVsZW1lbnQgYXBpIHsKICAgICAgICAgICAgZ3JvdXAgItCo0LDRgCDQv9GA0LXQtNGB0YLQsNCy0LvQtdC90L3RjyIgewogICAgICAgICAgICAgICAgc2VjdXJpdHkgPSBjb21wb25lbnQgItCk0ZbQu9GM0YLRgCDQtNC+0YHRgtGD0L/RgyIgItCf0LXRgNC10LLRltGA0Y/RlCDQv9GA0LDQstC+INC90LAg0LfQsNC/0LjRgiDQt9CwINGA0L7Qu9C70Y4gKFVDLTAxKS4iICJTcHJpbmcgU2VjdXJpdHkiCiAgICAgICAgICAgICAgICByZXZpZXdDdGwgPSBjb21wb25lbnQgItCa0L7QvdGC0YDQvtC70LXRgCDQvtGG0ZbQvdGO0LLQsNC90L3RjyIgItCf0YDQuNC50LzQsNGUINC30LDQv9C40YLQuCDQttGD0YDRliDQuSDQtNC40YDQtdC60YLQvtGA0LAgKFVDLTA14oCTVUMtMDgpLiIgIlNwcmluZyBNVkMiCiAgICAgICAgICAgICAgICBlbnRyeUN0bCA9IGNvbXBvbmVudCAi0JrQvtC90YLRgNC+0LvQtdGAINC30LDRj9Cy0L7QuiIgItCf0YDQuNC50LzQsNGUINC30LDRj9Cy0LrRgyDQsNCx0L4g0YDRltGI0LXQvdC90Y8g0L/RgNC+INC00L7Qv9GD0YHQuiAoVUMtMDLigJNVQy0wNCkuIiAiU3ByaW5nIE1WQyIKICAgICAgICAgICAgICAgIHNob3dDdGwgPSBjb21wb25lbnQgItCa0L7QvdGC0YDQvtC70LXRgCDRgNC+0LfQutC70LDQtNGDIiAi0J/RgNC40LnQvNCw0ZQg0L/QsNGA0LDQvNC10YLRgNC4INGB0LXQsNC90YHRgyAoVUMtMDkpLiIgIlNwcmluZyBNVkMiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZ3JvdXAgItCo0LDRgCDQt9Cw0YHRgtC+0YHRg9C90LrRgyDQuSDQtNC+0LzQtdC90YMiIHsKICAgICAgICAgICAgICAgIGFjY291bnRzID0gY29tcG9uZW50ICLQhtC00LXQvdGC0LjRhNGW0LrQsNGG0ZbRjyDQutC+0YDQuNGB0YLRg9Cy0LDRh9CwIiAi0JfRltGB0YLQsNCy0LvRj9GUINC+0YHQvtCx0YMgR29vZ2xlINC3INC80ZbRgdGG0LXQstC+0Y4g0YDQvtC70LvRjiAoVUMtMDEpLiIgIkphdmEsIFNwcmluZyIKICAgICAgICAgICAgICAgIHJldmlld3MgPSBjb21wb25lbnQgItCa0LXRgNGD0LLQsNC90L3RjyDQvtGG0ZbQvdGO0LLQsNC90L3Rj9C8IiAi0KDQvtC30L/QvtC00ZbQu9GP0ZQg0YTRltC70YzQvNC4LCDQvtCx0YDQvtCx0LvRj9GUINCx0LDQu9C4INC5INGE0L7RgNC80YPRlCDRgNC10LnRgtC40L3QsyAoVUMtMDXigJNVQy0wOCkuIiAiSmF2YSwgU3ByaW5nIgogICAgICAgICAgICAgICAgZW50cmllcyA9IGNvbXBvbmVudCAi0JrQtdGA0YPQstCw0L3QvdGPINC30LDRj9Cy0LrQsNC80LgiICLQn9C10YDQtdCy0ZbRgNGP0ZQg0LfQsNGP0LLQutC4INC5INGE0ZbQutGB0YPRlCDRgNGW0YjQtdC90L3RjyDQtNC40YDQtdC60YLQvtGA0LAgKFVDLTAy4oCTVUMtMDQpLiIgIkphdmEsIFNwcmluZyIKICAgICAgICAgICAgICAgIHNob3dzID0gY29tcG9uZW50ICLQn9C70LDQvdGD0LLQsNC90L3RjyDRgdC10LDQvdGB0ZbQsiIgItCX0LHQtdGA0ZbQs9Cw0ZQg0YHQtdCw0L3RgSDRliDQt9C80ZbQvdGDINGB0YLQsNGC0YPRgdGDINCyINC+0LTQvdGW0Lkg0YLRgNCw0L3Qt9Cw0LrRhtGW0ZcgKFVDLTA5KS4iICJKYXZhLCBTcHJpbmciCiAgICAgICAgICAgICAgICBhdmFpbGFiaWxpdHkgPSBjb21wb25lbnQgItCf0LXRgNC10LLRltGA0LrQsCDQtNC+0YHRgtGD0L/QvdC+0YHRgtGWINC30LDQu9GDIiAi0KjRg9C60LDRlCDQv9C10YDQtdGC0LjQvSDRltC90YLQtdGA0LLQsNC70ZbQsiDRltC3INGC0LXRhdC90ZbRh9C90LjQvCDQstGW0LrQvdC+0LwgKFVDLTEwKS4iICJKYXZhIgogICAgICAgICAgICB9CiAgICAgICAgICAgIGdyb3VwICLQqNCw0YAg0ZbQvdGE0YDQsNGB0YLRgNGD0LrRgtGD0YDQuCIgewogICAgICAgICAgICAgICAgZ29vZ2xlS2V5cyA9IGNvbXBvbmVudCAi0JDQtNCw0L/RgtC10YAgR29vZ2xlIiAi0J7RgtGA0LjQvNGD0ZQg0LrQu9GO0YfRliDQuSDQv9C10YDQtdCy0ZbRgNGP0ZQg0YLQvtC60LXQvSAoVUMtMDEpLiIgIlNwcmluZyBTZWN1cml0eSwgSk9TRSIKICAgICAgICAgICAgICAgIHJlcG9zID0gY29tcG9uZW50ICLQoNC10L/QvtC30LjRgtC+0YDRltGXIFBvc3RncmVTUUwiICLQp9C40YLQsNGO0YLRjCDRliDQt9Cx0LXRgNGW0LPQsNGO0YLRjCDQtNCw0L3RliDRhNC10YHRgtC40LLQsNC70Y4gKFVDLTAx4oCTVUMtMTApLiIgIlNwcmluZyBEYXRhIEpQQSIKICAgICAgICAgICAgICAgIHNjcmVlbmVycyA9IGNvbXBvbmVudCAi0JDQtNCw0L/RgtC10YAg0LLRltC00LXQvtC/0LvQsNGC0YTQvtGA0LzQuCIgItCf0LXRgNC10LLRltGA0Y/RlCDQv9C+0YHQuNC70LDQvdC90Y8g0Lkg0L/QsNGA0L7Qu9GMINC30LAg0L3QsNGP0LLQvdC+0YHRgtGWIChVQy0wMiwgVUMtMDMpLiIgIlNwcmluZyBSZXN0Q2xpZW50IgogICAgICAgICAgICAgICAgbGV0dGVycyA9IGNvbXBvbmVudCAi0JDQtNCw0L/RgtC10YAgU01UUCIgItCd0LDQtNGB0LjQu9Cw0ZQg0LDQstGC0L7RgNGDINC90L7QstC40Lkg0YHRgtCw0YLRg9GBINC30LDRj9Cy0LrQuCAoVUMtMTEpLiIgIkphdmFNYWlsU2VuZGVyIgogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICB3ZWIgLT4gc2VjdXJpdHkgItCd0LDQtNGB0LjQu9Cw0ZQg0LfQsNC/0LjRgiDRltC3INGC0L7QutC10L3QvtC8IiAiSlNPTi9IVFRQUyIKICAgICAgICBzZWN1cml0eSAtPiBhY2NvdW50cyAi0JLQuNC30L3QsNGH0LDRlCDQvtGB0L7QsdGDINC5INGA0L7Qu9GMIgogICAgICAgIGFjY291bnRzIC0+IGdvb2dsZUtleXMgItCf0LXRgNC10LLRltGA0Y/RlCDRgtC+0LrQtdC9IEdvb2dsZSIKICAgICAgICBhY2NvdW50cyAtPiByZXBvcyAi0JfQvdCw0YXQvtC00LjRgtGMINC60L7RgNC40YHRgtGD0LLQsNGH0LAiCiAgICAgICAgZ29vZ2xlS2V5cyAtPiBpZGVudGl0eSAi0J7RgtGA0LjQvNGD0ZQg0LLRltC00LrRgNC40YLRliDQutC70Y7Rh9GWIiAiSldLUy9IVFRQUyIKCiAgICAgICAgc2VjdXJpdHkgLT4gcmV2aWV3Q3RsICLQlNC+0LfQstC+0LvRj9GUINC30LDQv9C40YIg0LbRg9GA0ZYg0LDQsdC+INC00LjRgNC10LrRgtC+0YDQsCIKICAgICAgICBzZWN1cml0eSAtPiBlbnRyeUN0bCAi0JTQvtC30LLQvtC70Y/RlCDQt9Cw0L/QuNGCINCw0LLRgtC+0YDQsCDQsNCx0L4g0LTQuNGA0LXQutGC0L7RgNCwIgogICAgICAgIHNlY3VyaXR5IC0+IHNob3dDdGwgItCU0L7Qt9Cy0L7Qu9GP0ZQg0LfQsNC/0LjRgiDQtNC40YDQtdC60YLQvtGA0LAiCiAgICAgICAgcmV2aWV3Q3RsIC0+IHJldmlld3MgItCf0LXRgNC10LTQsNGUINC30LDQv9C40YIg0YnQvtC00L4g0L7RhtGW0L3RjtCy0LDQvdC90Y8iCiAgICAgICAgZW50cnlDdGwgLT4gZW50cmllcyAi0J/QtdGA0LXQtNCw0ZQg0LfQsNGP0LLQutGDINCw0LHQviDRgNGW0YjQtdC90L3RjyIKICAgICAgICBzaG93Q3RsIC0+IHNob3dzICLQn9C10YDQtdC00LDRlCDQv9Cw0YDQsNC80LXRgtGA0Lgg0YHQtdCw0L3RgdGDIgoKICAgICAgICByZXZpZXdzIC0+IHJlcG9zICLQp9C40YLQsNGUINC/0YDQuNC30L3QsNGH0LXQvdC90Y8g0Lkg0LrRgNC40YLQtdGA0ZbRlywg0LfQsNC/0LjRgdGD0ZQg0L/RgNC40LfQvdCw0YfQtdC90L3RjyDRgtCwINCx0LDQu9C4IgogICAgICAgIGVudHJpZXMgLT4gc2NyZWVuZXJzICLQn9C10YDQtdCy0ZbRgNGP0ZQg0LTQvtGB0YLRg9C/INC00L4g0LLRltC00LXQviIKICAgICAgICBzY3JlZW5lcnMgLT4gdmlkZW8gItCX0LDQv9C40YLRg9GUINC00L7RgdGC0YPQvyDQtNC+INGB0LrRgNC40L3QtdGA0LAiICJIVFRQUyIKICAgICAgICBlbnRyaWVzIC0+IHJlcG9zICLQl9Cx0LXRgNGW0LPQsNGUINGE0ZbQu9GM0Lwg0ZYg0LfQsNGP0LLQutGDIgogICAgICAgIGVudHJpZXMgLT4gbGV0dGVycyAi0KHQv9C+0LLRltGJ0LDRlCDQv9GW0YHQu9GPINGA0ZbRiNC10L3QvdGPIgogICAgICAgIHNob3dzIC0+IGF2YWlsYWJpbGl0eSAi0J/QtdGA0LXQstGW0YDRj9GUINGW0L3RgtC10YDQstCw0Lsg0L/QvtC60LDQt9GDIgogICAgICAgIGF2YWlsYWJpbGl0eSAtPiByZXBvcyAi0KfQuNGC0LDRlCDRgdC10LDQvdGB0Lgg0LfQsNC70YMiCiAgICAgICAgc2hvd3MgLT4gcmVwb3MgItCX0LDQv9C40YHRg9GUINGB0LXQsNC90YEg0ZYg0YHRgtCw0YLRg9GBINC30LDRj9Cy0LrQuCIKICAgICAgICBzaG93cyAtPiBsZXR0ZXJzICLQodC/0L7QstGW0YnQsNGUINC/0ZbRgdC70Y8g0LfQvNGW0L3QuCDRgdGC0LDRgtGD0YHRgyIKICAgICAgICBsZXR0ZXJzIC0+IG1haWwgItCf0LXRgNC10LTQsNGUINC70LjRgdGCINCw0LLRgtC+0YDRgyIgIlNNVFAvU1RBUlRUTFMiCiAgICAgICAgcmVwb3MgLT4gZGIgItCn0LjRgtCw0ZQg0Lkg0LfQsNC/0LjRgdGD0ZQg0LTQsNC90ZYiICJQb3N0Z3JlU1FML1RDUCIKICAgIH0KCiAgICB2aWV3cyB7CiAgICAgICAgc3lzdGVtQ29udGV4dCBmZXN0aXZhbCAiQ29udGV4dCIgItCU0ZbQsNCz0YDQsNC80LAg0YHQuNGB0YLQtdC80L3QvtCz0L4g0LrQvtC90YLQtdC60YHRgtGDINCG0KEg0LrRltC90L7RhNC10YHRgtC40LLQsNC70Y4iIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgfQoKICAgICAgICBjb250YWluZXIgZmVzdGl2YWwgIkNvbnRhaW5lcnMiICLQlNGW0LDQs9GA0LDQvNCwINC60L7QvdGC0LXQudC90LXRgNGW0LIg0IbQoSDQutGW0L3QvtGE0LXRgdGC0LjQstCw0LvRjiIgewogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgZXhjbHVkZSByZWxhdGlvbnNoaXA9PW1haWwtPmF1dGhvcgogICAgICAgIH0KCiAgICAgICAgY29tcG9uZW50IGFwaSAiQ29tcG9uZW50cyIgItCU0ZbQsNCz0YDQsNC80LAg0LrQvtC80L/QvtC90LXQvdGC0ZbQsiDQutC+0L3RgtC10LnQvdC10YDQsCBGZXN0aXZhbCBBUEkiIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGV4Y2x1ZGUgcmVsYXRpb25zaGlwPT13ZWItPmlkZW50aXR5CiAgICAgICAgfQoKICAgICAgICBzdHlsZXMgewogICAgICAgICAgICBlbGVtZW50ICJQZXJzb24iIHsKICAgICAgICAgICAgICAgIHNoYXBlIFBlcnNvbgogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICAgICAgICAgICAgICBjb2xvciAjRkZGRkZGCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM0MzhkZDUKICAgICAgICAgICAgICAgIGNvbG9yICNGRkZGRkYKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJFeHRlcm5hbCIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjOGI4YjhiCiAgICAgICAgICAgICAgICBjb2xvciAjRkZGRkZGCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ29udGFpbmVyIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM0MzhkZDUKICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJDb21wb25lbnQiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2I3ZDZmNAogICAgICAgICAgICAgICAgY29sb3IgIzAwMDAwMAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkJyb3dzZXIiIHsKICAgICAgICAgICAgICAgIHNoYXBlIFdlYkJyb3dzZXIKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJEYXRhYmFzZSIgewogICAgICAgICAgICAgICAgc2hhcGUgQ3lsaW5kZXIKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJCYWNrdXBTdG9yZSIgewogICAgICAgICAgICAgICAgc2hhcGUgRm9sZGVyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmVsYXRpb25zaGlwICJSZWxhdGlvbnNoaXAiIHsKICAgICAgICAgICAgICAgIHN0eWxlIGRhc2hlZAogICAgICAgICAgICB9CiAgICAgICAgfQogICAgfQp9"
   },
   "views" : {
+    "componentViews" : [ {
+      "containerId" : "16",
+      "description" : "Діаграма компонентів контейнера Festival API",
+      "dimensions" : {
+        "height" : 3654,
+        "width" : 6090
+      },
+      "elements" : [ {
+        "id" : "5",
+        "x" : 4830,
+        "y" : 290
+      }, {
+        "id" : "6",
+        "x" : 5390,
+        "y" : 493
+      }, {
+        "id" : "7",
+        "x" : 5170,
+        "y" : 3225
+      }, {
+        "id" : "15",
+        "x" : 250,
+        "y" : 1708
+      }, {
+        "id" : "17",
+        "x" : 5390,
+        "y" : 1877
+      }, {
+        "id" : "31",
+        "x" : 1140,
+        "y" : 1708
+      }, {
+        "id" : "32",
+        "x" : 1930,
+        "y" : 1331
+      }, {
+        "id" : "33",
+        "x" : 1930,
+        "y" : 1771
+      }, {
+        "id" : "34",
+        "x" : 1930,
+        "y" : 2494
+      }, {
+        "id" : "35",
+        "x" : 3610,
+        "y" : 1010
+      }, {
+        "id" : "36",
+        "x" : 2820,
+        "y" : 1331
+      }, {
+        "id" : "37",
+        "x" : 3105,
+        "y" : 1765
+      }, {
+        "id" : "38",
+        "x" : 2820,
+        "y" : 2494
+      }, {
+        "id" : "39",
+        "x" : 3600,
+        "y" : 2315
+      }, {
+        "id" : "40",
+        "x" : 4500,
+        "y" : 993
+      }, {
+        "id" : "41",
+        "x" : 4500,
+        "y" : 1877
+      }, {
+        "id" : "42",
+        "x" : 4565,
+        "y" : 1360
+      }, {
+        "id" : "43",
+        "x" : 4565,
+        "y" : 2505
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Components",
+      "name" : "Component View: ІС управління програмою кінофестивалю та оцінюванням фільмів - Festival API",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "44"
+      }, {
+        "id" : "45",
+        "vertices" : [ {
+          "x" : 1760,
+          "y" : 1160
+        } ]
+      }, {
+        "id" : "46",
+        "vertices" : [ {
+          "x" : 4110,
+          "y" : 1143
+        } ]
+      }, {
+        "id" : "47",
+        "vertices" : [ {
+          "x" : 4110,
+          "y" : 1291
+        }, {
+          "x" : 4375,
+          "y" : 1291
+        } ]
+      }, {
+        "id" : "48",
+        "vertices" : [ {
+          "x" : 5220,
+          "y" : 1143
+        } ]
+      }, {
+        "id" : "49",
+        "vertices" : [ {
+          "x" : 1760,
+          "y" : 1481
+        } ]
+      }, {
+        "id" : "50",
+        "vertices" : [ {
+          "x" : 1760,
+          "y" : 1921
+        } ]
+      }, {
+        "id" : "51",
+        "vertices" : [ {
+          "x" : 1760,
+          "y" : 2644
+        } ]
+      }, {
+        "id" : "52"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "54"
+      }, {
+        "id" : "55",
+        "vertices" : [ {
+          "x" : 4200,
+          "y" : 1481
+        } ]
+      }, {
+        "id" : "56",
+        "vertices" : [ {
+          "x" : 4110,
+          "y" : 1677
+        }, {
+          "x" : 4450,
+          "y" : 1677
+        } ]
+      }, {
+        "id" : "57",
+        "vertices" : [ {
+          "x" : 5220,
+          "y" : 1557
+        } ]
+      }, {
+        "id" : "58",
+        "vertices" : [ {
+          "x" : 4110,
+          "y" : 2027
+        } ]
+      }, {
+        "id" : "59",
+        "vertices" : [ {
+          "x" : 4110,
+          "y" : 2253
+        }, {
+          "x" : 4450,
+          "y" : 2253
+        } ]
+      }, {
+        "id" : "60",
+        "vertices" : [ {
+          "x" : 3440,
+          "y" : 2480
+        } ]
+      }, {
+        "id" : "61",
+        "vertices" : [ {
+          "x" : 4450,
+          "y" : 2480
+        } ]
+      }, {
+        "id" : "62",
+        "vertices" : [ {
+          "x" : 3440,
+          "y" : 2706
+        }, {
+          "x" : 4450,
+          "y" : 2706
+        } ]
+      }, {
+        "id" : "63",
+        "vertices" : [ {
+          "x" : 3440,
+          "y" : 2809
+        }, {
+          "x" : 4450,
+          "y" : 2809
+        } ]
+      }, {
+        "id" : "64",
+        "vertices" : [ {
+          "x" : 5220,
+          "y" : 2620
+        } ]
+      }, {
+        "id" : "65"
+      } ]
+    } ],
     "configuration" : {
-      "lastSavedView" : "Containers",
+      "lastSavedView" : "Components",
       "metadataSymbols" : "SquareBrackets",
       "styles" : {
         "elements" : [ {
@@ -267,6 +774,10 @@
         }, {
           "shape" : "WebBrowser",
           "tag" : "Browser"
+        }, {
+          "background" : "#b7d6f4",
+          "color" : "#000000",
+          "tag" : "Component"
         }, {
           "background" : "#438dd5",
           "color" : "#ffffff",

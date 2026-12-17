@@ -42,6 +42,54 @@ workspace "ІС управління програмою кінофестивал
         api -> db "Читає та зберігає дані кінофестивалю" "PostgreSQL/TCP"
         backupJob -> db "Зчитує дані для резервної копії" "PostgreSQL/TCP"
         backupJob -> backupStore "Записує архів із датою та часом" "SFTP/SSH"
+
+        // C3. Усі компоненти працюють в одному процесі Festival API.
+        !element api {
+            group "Шар представлення" {
+                security = component "Фільтр доступу" "Перевіряє право на запит за роллю (UC-01)." "Spring Security"
+                reviewCtl = component "Контролер оцінювання" "Приймає запити журі й директора (UC-05–UC-08)." "Spring MVC"
+                entryCtl = component "Контролер заявок" "Приймає заявку або рішення про допуск (UC-02–UC-04)." "Spring MVC"
+                showCtl = component "Контролер розкладу" "Приймає параметри сеансу (UC-09)." "Spring MVC"
+            }
+            group "Шар застосунку й домену" {
+                accounts = component "Ідентифікація користувача" "Зіставляє особу Google з місцевою роллю (UC-01)." "Java, Spring"
+                reviews = component "Керування оцінюванням" "Розподіляє фільми, обробляє бали й формує рейтинг (UC-05–UC-08)." "Java, Spring"
+                entries = component "Керування заявками" "Перевіряє заявки й фіксує рішення директора (UC-02–UC-04)." "Java, Spring"
+                shows = component "Планування сеансів" "Зберігає сеанс і зміну статусу в одній транзакції (UC-09)." "Java, Spring"
+                availability = component "Перевірка доступності залу" "Шукає перетин інтервалів із технічним вікном (UC-10)." "Java"
+            }
+            group "Шар інфраструктури" {
+                googleKeys = component "Адаптер Google" "Отримує ключі й перевіряє токен (UC-01)." "Spring Security, JOSE"
+                repos = component "Репозиторії PostgreSQL" "Читають і зберігають дані фестивалю (UC-01–UC-10)." "Spring Data JPA"
+                screeners = component "Адаптер відеоплатформи" "Перевіряє посилання й пароль за наявності (UC-02, UC-03)." "Spring RestClient"
+                letters = component "Адаптер SMTP" "Надсилає автору новий статус заявки (UC-11)." "JavaMailSender"
+            }
+        }
+
+        web -> security "Надсилає запит із токеном" "JSON/HTTPS"
+        security -> accounts "Визначає особу й роль"
+        accounts -> googleKeys "Перевіряє токен Google"
+        accounts -> repos "Знаходить користувача"
+        googleKeys -> identity "Отримує відкриті ключі" "JWKS/HTTPS"
+
+        security -> reviewCtl "Дозволяє запит журі або директора"
+        security -> entryCtl "Дозволяє запит автора або директора"
+        security -> showCtl "Дозволяє запит директора"
+        reviewCtl -> reviews "Передає запит щодо оцінювання"
+        entryCtl -> entries "Передає заявку або рішення"
+        showCtl -> shows "Передає параметри сеансу"
+
+        reviews -> repos "Читає призначення й критерії, записує призначення та бали"
+        entries -> screeners "Перевіряє доступ до відео"
+        screeners -> video "Запитує доступ до скринера" "HTTPS"
+        entries -> repos "Зберігає фільм і заявку"
+        entries -> letters "Сповіщає після рішення"
+        shows -> availability "Перевіряє інтервал показу"
+        availability -> repos "Читає сеанси залу"
+        shows -> repos "Записує сеанс і статус заявки"
+        shows -> letters "Сповіщає після зміни статусу"
+        letters -> mail "Передає лист автору" "SMTP/STARTTLS"
+        repos -> db "Читає й записує дані" "PostgreSQL/TCP"
     }
 
     views {
@@ -52,6 +100,11 @@ workspace "ІС управління програмою кінофестивал
         container festival "Containers" "Діаграма контейнерів ІС кінофестивалю" {
             include *
             exclude relationship==mail->author
+        }
+
+        component api "Components" "Діаграма компонентів контейнера Festival API" {
+            include *
+            exclude relationship==web->identity
         }
 
         styles {
@@ -71,6 +124,10 @@ workspace "ІС управління програмою кінофестивал
             element "Container" {
                 background #438dd5
                 color #ffffff
+            }
+            element "Component" {
+                background #b7d6f4
+                color #000000
             }
             element "Browser" {
                 shape WebBrowser
